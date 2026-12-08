@@ -170,6 +170,36 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             </div>
 
             <div className="pt-5 border-t border-neutral-200 dark:border-[#2E2E2E] space-y-2.5">
+              {project.id === 'shivay-clinic-ai' && (
+                <button
+                  type="button"
+                  onClick={() => navigateTo({ page: 'medical' })}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0D47A1] hover:bg-blue-900 rounded-control transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  {language === 'hi' ? 'शिवय क्लिनिक AI ऐप खोलें' : 'Launch Shivay Clinic AI App'}
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
+              {project.id === 'shivay-gym-ai' && (
+                <button
+                  type="button"
+                  onClick={() => navigateTo({ page: 'gym' })}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#FF6D00] hover:bg-orange-600 rounded-control transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  {language === 'hi' ? 'शिवय जिम AI ऐप खोलें' : 'Launch Shivay Gym AI App'}
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
+              {project.id === 'devidass-bakery-saas' && (
+                <button
+                  type="button"
+                  onClick={() => navigateTo({ page: 'bakery' })}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#128c7e] hover:bg-[#0d7266] rounded-control transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  {language === 'hi' ? 'देविदास बेकरी SaaS ऐप खोलें' : 'Launch Devidass Bakery SaaS App'}
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
               {project.demoUrl && (
                 <a
                   href={project.demoUrl}

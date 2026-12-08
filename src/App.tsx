@@ -21,6 +21,9 @@ import { BlogPage } from './pages/BlogPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { LegalPage } from './pages/LegalPage';
+import { DevidassBakeryPage } from './pages/DevidassBakeryPage';
+import { MedicalAIPage } from './pages/MedicalAIPage';
+import { GymAIPage } from './pages/GymAIPage';
 
 function AppShell() {
   const { language } = usePreferences();
@@ -87,6 +90,12 @@ function AppShell() {
         );
       case 'legal':
         return <LegalPage docId={route.docId} />;
+      case 'bakery':
+        return <DevidassBakeryPage />;
+      case 'medical':
+        return <MedicalAIPage />;
+      case 'gym':
+        return <GymAIPage />;
     }
   };
 

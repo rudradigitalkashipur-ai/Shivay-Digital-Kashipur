@@ -10,7 +10,10 @@ export type AppRoute =
   | { page: 'blog' }
   | { page: 'post'; articleId: string }
   | { page: 'contact'; serviceId?: string }
-  | { page: 'legal'; docId: LegalDocument['id'] };
+  | { page: 'legal'; docId: LegalDocument['id'] }
+  | { page: 'bakery' }
+  | { page: 'medical' }
+  | { page: 'gym' };
 
 export function parseHashRoute(hash: string): AppRoute {
   const cleaned = hash.replace(/^#/, '').trim();
@@ -68,6 +71,18 @@ export function parseHashRoute(hash: string): AppRoute {
     return { page: 'legal', docId: 'privacy' };
   }
 
+  if (segments[0] === 'bakery') {
+    return { page: 'bakery' };
+  }
+
+  if (segments[0] === 'medical') {
+    return { page: 'medical' };
+  }
+
+  if (segments[0] === 'gym') {
+    return { page: 'gym' };
+  }
+
   return { page: 'home' };
 }
 
@@ -97,6 +112,12 @@ export function buildHashUrl(route: AppRoute): string {
         : '#/contact';
     case 'legal':
       return `#/legal/${encodeURIComponent(route.docId)}`;
+    case 'bakery':
+      return '#/bakery';
+    case 'medical':
+      return '#/medical';
+    case 'gym':
+      return '#/gym';
   }
 }
 
