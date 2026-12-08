@@ -1,6 +1,8 @@
-import { Globe, Moon, Sun } from 'lucide-react';
-import { usePreferences } from '../context/PreferencesContext';
+import { Globe, LayoutTemplate, Moon, Sun } from 'lucide-react';
+import { type DesignTemplate, usePreferences } from '../context/PreferencesContext';
 import { getUiStrings } from '../data/uiStrings';
+
+const TEMPLATE_OPTIONS: DesignTemplate[] = ['growth', 'editorial', 'swiss'];
 
 export function PreferencesBar() {
   const {
@@ -10,6 +12,8 @@ export function PreferencesBar() {
     setLanguagePreference,
     theme,
     toggleTheme,
+    designTemplate,
+    setDesignTemplate,
   } = usePreferences();
 
   const ui = getUiStrings(language);
@@ -21,21 +25,54 @@ export function PreferencesBar() {
           {ui.preferences.studioLine}
         </p>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          {/* Multi-Design Template Switcher */}
+          <div
+            role="group"
+            aria-label={ui.preferences.templateLabel}
+            className="inline-flex items-center gap-1 p-0.5 bg-white dark:bg-[#1A1A1A] border border-neutral-200 dark:border-[#2E2E2E] rounded-control"
+          >
+            <LayoutTemplate
+              className="w-3.5 h-3.5 ml-1.5 mr-0.5 text-neutral-500 dark:text-[#A3A3A3]"
+              aria-hidden="true"
+            />
+            {TEMPLATE_OPTIONS.map((tpl) => {
+              const active = designTemplate === tpl;
+              return (
+                <button
+                  key={tpl}
+                  type="button"
+                  onClick={() => setDesignTemplate(tpl)}
+                  aria-pressed={active}
+                  className={`px-2 py-1 text-xs font-medium rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'bg-accent text-on-accent font-semibold'
+                      : 'text-neutral-600 dark:text-[#B8B8B8] hover:text-[#0A0A0A] dark:hover:text-[#F5F5F5]'
+                  }`}
+                >
+                  {ui.preferences.templates[tpl]}
+                </button>
+              );
+            })}
+          </div>
+
           {/* Language Auto-Detect + Switcher */}
           <div
             role="group"
             aria-label={ui.preferences.languageLabel}
-            className="inline-flex items-center gap-1 p-0.5 bg-white dark:bg-[#1A1A1A] border border-neutral-200 dark:border-[#2E2E2E] rounded-lg"
+            className="inline-flex items-center gap-1 p-0.5 bg-white dark:bg-[#1A1A1A] border border-neutral-200 dark:border-[#2E2E2E] rounded-control"
           >
-            <Globe className="w-3.5 h-3.5 ml-1.5 mr-0.5 text-neutral-500 dark:text-[#A3A3A3]" aria-hidden="true" />
+            <Globe
+              className="w-3.5 h-3.5 ml-1.5 mr-0.5 text-neutral-500 dark:text-[#A3A3A3]"
+              aria-hidden="true"
+            />
             <button
               type="button"
               onClick={() => setLanguagePreference('auto')}
               aria-pressed={languagePreference === 'auto'}
-              className={`px-2 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-2 py-1 text-xs font-medium rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 languagePreference === 'auto'
-                  ? 'bg-[#00E676] text-[#0A0A0A] font-semibold'
+                  ? 'bg-accent text-on-accent font-semibold'
                   : 'text-neutral-600 dark:text-[#B8B8B8] hover:text-[#0A0A0A] dark:hover:text-[#F5F5F5]'
               }`}
             >
@@ -45,9 +82,9 @@ export function PreferencesBar() {
               type="button"
               onClick={() => setLanguagePreference('en')}
               aria-pressed={languagePreference === 'en'}
-              className={`px-2 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-2 py-1 text-xs font-medium rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 languagePreference === 'en'
-                  ? 'bg-[#00E676] text-[#0A0A0A] font-semibold'
+                  ? 'bg-accent text-on-accent font-semibold'
                   : 'text-neutral-600 dark:text-[#B8B8B8] hover:text-[#0A0A0A] dark:hover:text-[#F5F5F5]'
               }`}
             >
@@ -57,9 +94,9 @@ export function PreferencesBar() {
               type="button"
               onClick={() => setLanguagePreference('hi')}
               aria-pressed={languagePreference === 'hi'}
-              className={`px-2 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-2 py-1 text-xs font-medium rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 languagePreference === 'hi'
-                  ? 'bg-[#00E676] text-[#0A0A0A] font-semibold'
+                  ? 'bg-accent text-on-accent font-semibold'
                   : 'text-neutral-600 dark:text-[#B8B8B8] hover:text-[#0A0A0A] dark:hover:text-[#F5F5F5]'
               }`}
             >
@@ -72,16 +109,16 @@ export function PreferencesBar() {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-white dark:bg-[#1A1A1A] text-neutral-800 dark:text-[#F5F5F5] border border-neutral-200 dark:border-[#2E2E2E] hover:border-[#00E676] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-white dark:bg-[#1A1A1A] text-neutral-800 dark:text-[#F5F5F5] border border-neutral-200 dark:border-[#2E2E2E] hover:border-accent rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {theme === 'dark' ? (
               <>
-                <Sun className="w-3.5 h-3.5 text-[#00E676]" aria-hidden="true" />
+                <Sun className="w-3.5 h-3.5 text-accent-ink" aria-hidden="true" />
                 <span>{ui.preferences.lightLabel}</span>
               </>
             ) : (
               <>
-                <Moon className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                <Moon className="w-3.5 h-3.5 text-accent-ink" aria-hidden="true" />
                 <span>{ui.preferences.darkLabel}</span>
               </>
             )}

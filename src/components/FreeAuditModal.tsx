@@ -62,7 +62,7 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-4xl my-auto max-h-[90vh] overflow-y-auto bg-white dark:bg-[#121212] text-[#0A0A0A] dark:text-[#F5F5F5] border border-neutral-300 dark:border-[#333333] rounded-2xl shadow-2xl">
+      <div className="relative w-full max-w-4xl my-auto max-h-[90vh] overflow-y-auto bg-white dark:bg-[#121212] text-[#0A0A0A] dark:text-[#F5F5F5] border border-neutral-300 dark:border-[#333333] rounded-card shadow-2xl">
         {/* Modal Header */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 bg-white/95 dark:bg-[#121212]/95 backdrop-blur-sm border-b border-neutral-200 dark:border-[#2A2A2A]">
           <div className="flex items-center gap-3 min-w-0">
@@ -112,7 +112,7 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
                 key={pillar.index}
                 className="p-5 rounded-xl bg-neutral-50 dark:bg-[#191919] border border-neutral-200 dark:border-[#2E2E2E] space-y-2"
               >
-                <p className="font-mono text-xs font-semibold text-emerald-700 dark:text-[#00E676]">
+                <p className="font-mono text-xs font-semibold text-accent-ink">
                   {pillar.index}
                 </p>
                 <h3 className="font-display text-base font-bold text-[#0A0A0A] dark:text-[#F5F5F5]">
@@ -121,7 +121,7 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-[#B8B8B8] leading-relaxed">
                   {pillar.whatWeCheck}
                 </p>
-                <p className="pt-1 text-xs font-medium text-emerald-800 dark:text-[#00E676]">
+                <p className="pt-1 text-xs font-medium text-accent-ink">
                   → {pillar.clientBenefit}
                 </p>
               </div>
@@ -139,7 +139,7 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
                   key={item}
                   className="text-xs sm:text-sm text-neutral-800 dark:text-[#D4D4D4] flex items-start gap-2"
                 >
-                  <span className="font-mono text-emerald-700 dark:text-[#00E676] shrink-0">—</span>
+                  <span className="font-mono text-accent-ink shrink-0">—</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -148,10 +148,10 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
 
           {/* Quick Request / WhatsApp Launch */}
           {submitted ? (
-            <div className="p-6 rounded-xl bg-emerald-50 dark:bg-[#0A0A0A] border border-emerald-600/40 dark:border-[#00E676]/50 space-y-4">
+            <div className="p-6 rounded-card bg-accent-tint border border-accent-line space-y-4">
               <div className="flex items-start gap-3">
                 <CheckCircle2
-                  className="w-6 h-6 text-emerald-700 dark:text-[#00E676] shrink-0 mt-0.5"
+                  className="w-6 h-6 text-accent-ink shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <div className="space-y-1.5">
@@ -173,7 +173,7 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
                   href={buildWhatsAppUrl(whatsappAuditText)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control transition-colors whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   {language === 'hi' ? 'WhatsApp पर भेजें' : 'Send Brief via WhatsApp'}
@@ -184,7 +184,7 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
                     onClose();
                     navigateTo({ page: 'services' });
                   }}
-                  className="px-4 py-2.5 text-sm font-medium border border-neutral-300 dark:border-[#454545] rounded-lg hover:border-[#00E676] transition-colors cursor-pointer"
+                  className="px-4 py-2.5 text-sm font-medium border border-neutral-300 dark:border-[#454545] hover:border-accent rounded-control transition-colors cursor-pointer"
                 >
                   {ui.common.exploreAllServices}
                 </button>
@@ -211,7 +211,7 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
                     placeholder={language === 'hi' ? 'उदा. शर्मा इलेक्ट्रॉनिक्स' : 'e.g. Acme Retail'}
-                    className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0A0A0A] border border-neutral-300 dark:border-[#3A3A3A] rounded-lg focus:border-[#00E676] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0A0A0A] border border-neutral-300 dark:border-[#3A3A3A] rounded-control focus:border-accent focus:outline-none"
                   />
                 </div>
 
@@ -226,7 +226,7 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
                     value={websiteOrSocial}
                     onChange={(e) => setWebsiteOrSocial(e.target.value)}
                     placeholder="https://... or @handle"
-                    className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0A0A0A] border border-neutral-300 dark:border-[#3A3A3A] rounded-lg focus:border-[#00E676] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0A0A0A] border border-neutral-300 dark:border-[#3A3A3A] rounded-control focus:border-accent focus:outline-none"
                   />
                 </div>
               </div>
@@ -243,7 +243,7 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
                     value={contactDetail}
                     onChange={(e) => setContactDetail(e.target.value)}
                     placeholder={language === 'hi' ? '+91 98... या ईमेल' : '+91... or you@company.com'}
-                    className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0A0A0A] border border-neutral-300 dark:border-[#3A3A3A] rounded-lg focus:border-[#00E676] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0A0A0A] border border-neutral-300 dark:border-[#3A3A3A] rounded-control focus:border-accent focus:outline-none"
                   />
                 </div>
 
@@ -254,7 +254,7 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
                   <select
                     value={priorityFocus}
                     onChange={(e) => setPriorityFocus(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0A0A0A] border border-neutral-300 dark:border-[#3A3A3A] rounded-lg focus:border-[#00E676] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#0A0A0A] border border-neutral-300 dark:border-[#3A3A3A] rounded-control focus:border-accent focus:outline-none"
                   >
                     <option value="All 4 Pillars (Full Audit)">
                       {language === 'hi' ? 'सभी 4 स्तंभ (संपूर्ण ऑडिट)' : 'All 4 Pillars (Full Audit)'}
@@ -292,15 +292,15 @@ export function FreeAuditModal({ open, onClose }: FreeAuditModalProps) {
                   href={buildWhatsAppUrl(whatsappAuditText)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border border-neutral-300 dark:border-[#454545] hover:border-[#00E676] rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border border-neutral-300 dark:border-[#454545] hover:border-accent rounded-control transition-colors whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-600 dark:text-[#00E676]" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4 text-accent-ink" aria-hidden="true" />
                   {language === 'hi' ? 'सीधे WhatsApp पर पूछें' : 'Chat on WhatsApp'}
                 </a>
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control transition-colors whitespace-nowrap cursor-pointer"
                 >
                   {language === 'hi' ? 'फ्री ऑडिट सबमिट करें' : 'Submit Free Audit Request'}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -144,20 +144,32 @@ export const AGENCY_ASSETS = {
 
 export const AGENCY_CONTACT = {
   brand: 'SHIVAY',
-  fullName: 'Shivay Digital Marketing Agency',
+  fullName: 'Shivay Growth Studio',
   studioBrand: 'Shivay Growth Studio · Daily Solutions Agency',
+  contactPerson: 'Anuj Vishnoi',
+  careOf: 'c/o Yash Cloth House',
   slogan: 'Digital Growth, Automated for Success',
   tagline: 'Innovative Growth Strategies',
   regionalOrigin: 'Kashipur, Uttarakhand 244713, India',
   email: 'hello@shivayagency.com',
-  phone: '+1 (555) 012-3456',
-  whatsappNumber: '15550123456',
-  addressLine1: '123 Innovation Way',
-  addressLine2: 'Tech District, CA 90210',
+  phone: '+91 92596 38078',
+  phoneHref: 'tel:+919259638078',
+  whatsappNumber: '919259638078',
+  whatsappBusinessDisplay: '+91 92596 38078',
+  whatsappSecondaryNumber: '917302451931',
+  whatsappSecondaryDisplay: '+91 73024 51931',
+  secondaryPhoneHref: 'tel:+917302451931',
+  addressLine1: 'Anuj Vishnoi, c/o Yash Cloth House',
+  addressLine2: 'Kashipur, Uttarakhand 244713, India',
+  googleMapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Yash+Cloth+House+Kashipur+Uttarakhand+244713+India',
 };
 
-export function buildWhatsAppUrl(prefilledText: string): string {
-  return `https://wa.me/${AGENCY_CONTACT.whatsappNumber}?text=${encodeURIComponent(prefilledText)}`;
+export function buildWhatsAppUrl(
+  prefilledText: string,
+  number: string = AGENCY_CONTACT.whatsappNumber
+): string {
+  return `https://wa.me/${number}?text=${encodeURIComponent(prefilledText)}`;
 }
 
 export function getServices(lang: Language): AgencyService[] {
@@ -1464,7 +1476,7 @@ export function getLegalDocuments(lang: Language): Record<LegalDocument['id'], L
         updated: 'जनवरी 2026 से प्रभावी',
         body: [
           'Shivay Digital Marketing Agency मोबाइल, एंड्रॉइड और डेस्कटॉप पर WCAG 2.1 AA पठनीयता, कीबोर्ड नेविगेशन और स्पष्ट कंट्रास्ट बनाए रखने के लिए प्रतिबद्ध है।',
-          'यदि आपको वेबसाइट उपयोग करने में कोई कठिनाई आती है, तो कृपया hello@shivayagency.com या +1 (555) 012-3456 पर संपर्क करें।',
+          'यदि आपको वेबसाइट उपयोग करने में कोई कठिनाई आती है, तो कृपया hello@shivayagency.com या +91 92596 38078 पर संपर्क करें।',
         ],
       },
     };
@@ -1504,7 +1516,7 @@ export function getLegalDocuments(lang: Language): Record<LegalDocument['id'], L
       updated: 'Effective January 2026',
       body: [
         'Shivay Digital Marketing Agency is committed to maintaining WCAG 2.1 AA legibility, keyboard-navigable controls, Android mobile responsiveness, and reduced-motion support across all viewports.',
-        'If you encounter an accessibility barrier while browsing our services or knowledge base, please reach out at hello@shivayagency.com or +1 (555) 012-3456.',
+        'If you encounter an accessibility barrier while browsing our services or knowledge base, please reach out at hello@shivayagency.com or +91 92596 38078.',
       ],
     },
   };

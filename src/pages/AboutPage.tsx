@@ -89,7 +89,7 @@ export function AboutPage() {
           </div>
 
           <div className="lg:col-span-4 flex lg:justify-end">
-            <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border border-neutral-700 dark:border-[#D4D4D4] bg-[#F5F5F5] p-2">
+            <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-card overflow-hidden border border-neutral-700 dark:border-[#D4D4D4] bg-[#F5F5F5] p-2">
               <ResilientImage
                 src={AGENCY_ASSETS.growthLogo}
                 alt="SHIVAY GROWTH STUDIO official crest with Trishul and upward arrow"
@@ -104,7 +104,7 @@ export function AboutPage() {
       {/* Team Story & Studio Photos */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-6 overflow-hidden rounded-2xl border border-neutral-200 dark:border-[#333333] bg-neutral-100 dark:bg-[#161616] min-h-[280px]">
+          <div className="lg:col-span-6 overflow-hidden rounded-card border border-neutral-200 dark:border-[#333333] bg-neutral-100 dark:bg-[#161616] min-h-[280px]">
             <ResilientImage
               src={AGENCY_ASSETS.teamStrategy}
               alt="Shivay Digital Kashipur marketing strategists reviewing campaign analytics and notes"
@@ -127,8 +127,8 @@ export function AboutPage() {
               </h2>
               <p className="text-sm sm:text-base text-neutral-600 dark:text-[#B8B8B8] leading-relaxed">
                 {language === 'hi'
-                  ? `${AGENCY_CONTACT.regionalOrigin} और ${AGENCY_CONTACT.addressLine1}, ${AGENCY_CONTACT.addressLine2} स्थित हमारे हब के साथ हम बिज़नेस मालिकों के साथ सीधे काम करते हैं—ताकि वेबसाइट, WhatsApp, Google बिज़नेस और सोशल मीडिया एक साथ मिलकर लीड्स दें।`
-                  : `Operating out of ${AGENCY_CONTACT.regionalOrigin} alongside our US contact desk at ${AGENCY_CONTACT.addressLine1}, ${AGENCY_CONTACT.addressLine2}, we bridge brand clarity and automated conversion.`}
+                  ? `${AGENCY_CONTACT.fullName} (${AGENCY_CONTACT.addressLine1}, ${AGENCY_CONTACT.regionalOrigin}) के साथ हम बिज़नेस मालिकों के साथ सीधे काम करते हैं—ताकि वेबसाइट, WhatsApp, Google बिज़नेस और सोशल मीडिया एक साथ मिलकर लीड्स दें।`
+                  : `Operating as ${AGENCY_CONTACT.fullName} (${AGENCY_CONTACT.addressLine1}, ${AGENCY_CONTACT.regionalOrigin}), we bridge brand clarity and automated conversion for businesses across India and globally.`}
               </p>
               <p className="text-sm sm:text-base text-neutral-600 dark:text-[#B8B8B8] leading-relaxed">
                 {language === 'hi'
@@ -141,7 +141,7 @@ export function AboutPage() {
               <button
                 type="button"
                 onClick={() => navigateTo({ page: 'services', serviceId: services[0].id })}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {ui.common.exploreAllServices}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -149,7 +149,7 @@ export function AboutPage() {
               <button
                 type="button"
                 onClick={() => navigateTo({ page: 'gallery' })}
-                className="px-4 py-2.5 text-sm font-medium border border-neutral-300 dark:border-[#454545] hover:border-[#00E676] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-4 py-2.5 text-sm font-medium border border-neutral-300 dark:border-[#454545] hover:border-accent rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {language === 'hi' ? 'स्टूडियो गैलरी व ब्लूप्रिंट्स देखें' : 'Explore Studio Gallery'}
               </button>
@@ -161,7 +161,7 @@ export function AboutPage() {
         <div className="mt-14 pt-10 border-t border-neutral-200 dark:border-[#262626] grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {metrics.map((item) => (
             <div key={item.label} className="space-y-1">
-              <p className="font-mono tabular-nums text-2xl sm:text-3xl font-medium tracking-tight text-emerald-700 dark:text-[#00E676]">
+              <p className="font-mono tabular-nums text-2xl sm:text-3xl font-medium tracking-tight text-accent-ink">
                 {item.value}
               </p>
               <p className="text-sm font-semibold">{item.label}</p>
@@ -187,9 +187,9 @@ export function AboutPage() {
             {operatingPillars.map((pillar) => (
               <div
                 key={pillar.index}
-                className="bg-white dark:bg-[#0A0A0A] border border-neutral-200 dark:border-[#333333] rounded-2xl p-6 sm:p-7 space-y-3"
+                className="bg-white dark:bg-[#0A0A0A] border border-neutral-200 dark:border-[#333333] rounded-card p-6 sm:p-7 space-y-3"
               >
-                <p className="font-mono text-xs text-emerald-700 dark:text-[#00E676]">
+                <p className="font-mono text-xs text-accent-ink">
                   {pillar.index}
                 </p>
                 <h3 className="font-display text-xl font-bold">{pillar.title}</h3>
@@ -219,7 +219,7 @@ export function AboutPage() {
                   <p className="font-display text-sm font-bold">
                     {item.author} — {item.role}, {item.company}
                   </p>
-                  <p className="mt-1.5 font-mono tabular-nums text-xs text-emerald-700 dark:text-[#00E676]">
+                  <p className="mt-1.5 font-mono tabular-nums text-xs text-accent-ink">
                     {item.outcome}
                   </p>
                 </footer>
@@ -241,7 +241,7 @@ export function AboutPage() {
             <button
               type="button"
               onClick={() => navigateTo({ page: 'blog' })}
-              className="text-sm font-semibold text-emerald-700 dark:text-[#00E676] hover:underline underline-offset-4 cursor-pointer self-start sm:self-auto"
+              className="text-sm font-semibold text-accent-ink hover:underline underline-offset-4 cursor-pointer self-start sm:self-auto"
             >
               {ui.common.viewAllInsights}
             </button>
@@ -251,7 +251,7 @@ export function AboutPage() {
             {insights.map((article) => (
               <article
                 key={article.id}
-                className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-2xl p-6 flex flex-col justify-between"
+                className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card p-6 flex flex-col justify-between"
               >
                 <div>
                   <p className="text-xs text-neutral-500 dark:text-[#A3A3A3]">
@@ -266,7 +266,7 @@ export function AboutPage() {
                 <button
                   type="button"
                   onClick={() => navigateTo({ page: 'post', articleId: article.id })}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-[#00E676] hover:underline underline-offset-4 cursor-pointer self-start"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink hover:underline underline-offset-4 cursor-pointer self-start"
                 >
                   {ui.common.readArticle}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -82,43 +82,51 @@ export function ConsultationSection({
   };
 
   return (
-    <section id={id} className="py-16 lg:py-24 bg-[#00E676] text-[#0A0A0A]">
+    <section id={id} className="py-16 lg:py-24 bg-accent text-on-accent transition-colors">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Copy & Contact Details */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="text-xs font-semibold tracking-wide text-[#0A0A0A]/80">
+              <p className="text-xs font-semibold tracking-wide opacity-80">
                 {language === 'hi'
                   ? 'डिजिटल मार्केटिंग और लीड जनरेशन'
                   : 'Digital Marketing Lead Generation'}
               </p>
               <h2
-                className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#0A0A0A]"
+                className="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight"
                 style={{ textWrap: 'balance' }}
               >
                 {language === 'hi' ? 'अपना बिज़नेस आगे बढ़ाएं' : 'Scale Your Growth'}
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#0A0A0A]/85 leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base opacity-85 leading-relaxed">
                 {language === 'hi'
                   ? 'सोशल मीडिया, वेबसाइट, SEO, WhatsApp कैटलॉग और AI ChatBot ऑटोमेशन के माध्यम से हर दिन अधिक ग्राहक लीड प्राप्त करें।'
                   : 'Partner with Shivay Digital Marketing Agency for automated strategies, high-converting web apps, and measurable lead generation.'}
               </p>
             </div>
 
-            <div className="pt-6 border-t border-[#0A0A0A]/25 space-y-4 text-sm text-[#0A0A0A]">
+            <div className="pt-6 border-t border-current/25 space-y-4 text-sm">
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#0A0A0A] shrink-0 mt-1" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold">{AGENCY_CONTACT.addressLine1}</p>
-                  <p className="text-[#0A0A0A]/80">{AGENCY_CONTACT.addressLine2}</p>
-                  <p className="text-xs text-[#0A0A0A]/75 mt-1">
-                    {AGENCY_CONTACT.regionalOrigin}
-                  </p>
+                <MapPin className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" />
+                <div className="space-y-1">
+                  <p className="font-semibold">{AGENCY_CONTACT.fullName}</p>
+                  <p className="opacity-90">{AGENCY_CONTACT.addressLine1}</p>
+                  <p className="text-xs opacity-80">{AGENCY_CONTACT.addressLine2}</p>
+                  <a
+                    href={AGENCY_CONTACT.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-xs font-semibold underline underline-offset-4 opacity-95 hover:opacity-100"
+                  >
+                    {language === 'hi'
+                      ? 'Google Maps पर Yash Cloth House देखें'
+                      : 'View Yash Cloth House on Google Maps'}
+                  </a>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#0A0A0A] shrink-0" aria-hidden="true" />
+                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${AGENCY_CONTACT.email}`}
                   className="font-medium hover:underline underline-offset-4"
@@ -126,25 +134,53 @@ export function ConsultationSection({
                   {AGENCY_CONTACT.email}
                 </a>
               </div>
-              <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#0A0A0A] shrink-0" aria-hidden="true" />
-                <a
-                  href="tel:+15550123456"
-                  className="font-mono tabular-nums font-medium hover:underline underline-offset-4"
-                >
-                  {AGENCY_CONTACT.phone}
-                </a>
+              <div className="flex items-start gap-3">
+                <Phone className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" />
+                <div className="space-y-1">
+                  <p className="font-mono tabular-nums font-medium">
+                    <a
+                      href={AGENCY_CONTACT.phoneHref}
+                      className="hover:underline underline-offset-4"
+                    >
+                      {AGENCY_CONTACT.whatsappBusinessDisplay}
+                    </a>{' '}
+                    <span className="font-sans text-xs opacity-80">
+                      ({language === 'hi' ? 'WhatsApp बिज़नेस' : 'WhatsApp Business'})
+                    </span>
+                  </p>
+                  <p className="font-mono tabular-nums font-medium">
+                    <a
+                      href={AGENCY_CONTACT.secondaryPhoneHref}
+                      className="hover:underline underline-offset-4"
+                    >
+                      {AGENCY_CONTACT.whatsappSecondaryDisplay}
+                    </a>{' '}
+                    <span className="font-sans text-xs opacity-80">(WhatsApp)</span>
+                  </p>
+                </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-2.5">
                 <a
-                  href={buildWhatsAppUrl(ui.common.whatsappGreeting)}
+                  href={buildWhatsAppUrl(ui.common.whatsappGreeting, AGENCY_CONTACT.whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#00E676] bg-[#0A0A0A] hover:bg-[#1A1A1A] rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0A0A0A] hover:bg-[#1C1C1C] rounded-control transition-colors whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  {language === 'hi' ? 'सीधे WhatsApp पर चैट करें' : 'Chat Directly on WhatsApp'}
+                  {language === 'hi' ? 'WhatsApp बिज़नेस चैट' : 'WhatsApp Business'}
+                </a>
+                <a
+                  href={buildWhatsAppUrl(
+                    ui.common.whatsappGreeting,
+                    AGENCY_CONTACT.whatsappSecondaryNumber
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border border-current/45 hover:border-current rounded-control transition-colors whitespace-nowrap"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  {language === 'hi' ? 'WhatsApp चैट' : 'WhatsApp Direct'}
                 </a>
               </div>
             </div>
@@ -153,10 +189,10 @@ export function ConsultationSection({
           {/* Right Consultation Form */}
           <div className="lg:col-span-7">
             {formSubmitted ? (
-              <div className="p-6 sm:p-8 rounded-2xl bg-[#0A0A0A] text-[#F5F5F5] border border-[#0A0A0A] space-y-5">
+              <div className="p-6 sm:p-8 rounded-card bg-[#0A0A0A] text-[#F5F5F5] border border-[#0A0A0A] space-y-5">
                 <div className="flex items-start gap-3">
                   <CheckCircle2
-                    className="w-6 h-6 text-[#00E676] shrink-0 mt-0.5"
+                    className="w-6 h-6 text-white shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <div>
@@ -177,14 +213,14 @@ export function ConsultationSection({
                   <button
                     type="button"
                     onClick={resetConsultationForm}
-                    className="px-4 py-2 text-sm font-medium text-[#D4D4D4] hover:text-[#F5F5F5] hover:bg-[#161616] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-4 py-2 text-sm font-medium text-[#D4D4D4] hover:text-[#F5F5F5] hover:bg-[#161616] rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {language === 'hi' ? 'एक और पूछताछ भेजें' : 'Send Another Inquiry'}
                   </button>
                   <button
                     type="button"
                     onClick={() => navigateTo({ page: 'services' })}
-                    className="px-4 py-2 text-sm font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-4 py-2 text-sm font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {ui.common.exploreAllServices}
                   </button>
@@ -194,10 +230,7 @@ export function ConsultationSection({
               <form onSubmit={handleConsultationSubmit} noValidate className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label
-                      htmlFor={`${id}-first-name`}
-                      className="block text-sm font-semibold text-[#0A0A0A] mb-1.5"
-                    >
+                    <label htmlFor={`${id}-first-name`} className="block text-sm font-semibold mb-1.5">
                       {language === 'hi' ? 'पहला नाम *' : 'First Name *'}
                     </label>
                     <input
@@ -207,15 +240,12 @@ export function ConsultationSection({
                       onChange={(e) => setFirstName(e.target.value)}
                       placeholder={language === 'hi' ? 'पहला नाम' : 'First Name'}
                       required
-                      className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-[#0A0A0A]/65 rounded-none text-[#0A0A0A] placeholder:text-[#0A0A0A]/60 focus:border-[#0A0A0A] focus:bg-[#0A0A0A]/5 focus:outline-none"
+                      className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-current/55 rounded-control placeholder:text-current/60 focus:border-current focus:bg-black/5 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label
-                      htmlFor={`${id}-last-name`}
-                      className="block text-sm font-semibold text-[#0A0A0A] mb-1.5"
-                    >
+                    <label htmlFor={`${id}-last-name`} className="block text-sm font-semibold mb-1.5">
                       {language === 'hi' ? 'अंतिम नाम *' : 'Last Name *'}
                     </label>
                     <input
@@ -225,17 +255,14 @@ export function ConsultationSection({
                       onChange={(e) => setLastName(e.target.value)}
                       placeholder={language === 'hi' ? 'अंतिम नाम' : 'Last Name'}
                       required
-                      className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-[#0A0A0A]/65 rounded-none text-[#0A0A0A] placeholder:text-[#0A0A0A]/60 focus:border-[#0A0A0A] focus:bg-[#0A0A0A]/5 focus:outline-none"
+                      className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-current/55 rounded-control placeholder:text-current/60 focus:border-current focus:bg-black/5 focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label
-                      htmlFor={`${id}-email`}
-                      className="block text-sm font-semibold text-[#0A0A0A] mb-1.5"
-                    >
+                    <label htmlFor={`${id}-email`} className="block text-sm font-semibold mb-1.5">
                       {language === 'hi' ? 'ईमेल पता *' : 'Business Email *'}
                     </label>
                     <input
@@ -245,15 +272,12 @@ export function ConsultationSection({
                       onChange={(e) => setBusinessEmail(e.target.value)}
                       placeholder="you@company.com"
                       required
-                      className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-[#0A0A0A]/65 rounded-none text-[#0A0A0A] placeholder:text-[#0A0A0A]/60 focus:border-[#0A0A0A] focus:bg-[#0A0A0A]/5 focus:outline-none"
+                      className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-current/55 rounded-control placeholder:text-current/60 focus:border-current focus:bg-black/5 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label
-                      htmlFor={`${id}-company`}
-                      className="block text-sm font-semibold text-[#0A0A0A] mb-1.5"
-                    >
+                    <label htmlFor={`${id}-company`} className="block text-sm font-semibold mb-1.5">
                       {language === 'hi' ? 'कंपनी / व्यवसाय नाम' : 'Company Name'}
                     </label>
                     <input
@@ -262,27 +286,26 @@ export function ConsultationSection({
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
                       placeholder={language === 'hi' ? 'व्यवसाय का नाम' : 'Company Name'}
-                      className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-[#0A0A0A]/65 rounded-none text-[#0A0A0A] placeholder:text-[#0A0A0A]/60 focus:border-[#0A0A0A] focus:bg-[#0A0A0A]/5 focus:outline-none"
+                      className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-current/55 rounded-control placeholder:text-current/60 focus:border-current focus:bg-black/5 focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label
-                    htmlFor={`${id}-service`}
-                    className="block text-sm font-semibold text-[#0A0A0A] mb-1.5"
-                  >
+                  <label htmlFor={`${id}-service`} className="block text-sm font-semibold mb-1.5">
                     {language === 'hi' ? 'सेवा चुनें' : 'Service Interest'}
                   </label>
                   <select
                     id={`${id}-service`}
                     value={selectedService}
                     onChange={(e) => setSelectedService(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-[#0A0A0A]/65 rounded-none text-[#0A0A0A] focus:border-[#0A0A0A] focus:bg-[#0A0A0A]/5 focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-current/55 rounded-control focus:border-current focus:bg-black/5 focus:outline-none"
                   >
-                    <option value={generalStrategyLabel}>{generalStrategyLabel}</option>
+                    <option value={generalStrategyLabel} className="text-[#0A0A0A]">
+                      {generalStrategyLabel}
+                    </option>
                     {services.map((service) => (
-                      <option key={service.id} value={service.title}>
+                      <option key={service.id} value={service.title} className="text-[#0A0A0A]">
                         {service.index}. {service.title}
                       </option>
                     ))}
@@ -290,10 +313,7 @@ export function ConsultationSection({
                 </div>
 
                 <div>
-                  <label
-                    htmlFor={`${id}-message`}
-                    className="block text-sm font-semibold text-[#0A0A0A] mb-1.5"
-                  >
+                  <label htmlFor={`${id}-message`} className="block text-sm font-semibold mb-1.5">
                     {language === 'hi' ? 'हम आपकी क्या मदद कर सकते हैं?' : 'How can we help you?'}
                   </label>
                   <textarea
@@ -307,28 +327,28 @@ export function ConsultationSection({
                         : 'Describe your growth targets, timeline, or automation requirements...'
                     }
                     required
-                    className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-[#0A0A0A]/65 rounded-none text-[#0A0A0A] placeholder:text-[#0A0A0A]/60 focus:border-[#0A0A0A] focus:bg-[#0A0A0A]/5 focus:outline-none resize-none"
+                    className="w-full px-3.5 py-2.5 text-sm bg-transparent border border-current/55 rounded-control placeholder:text-current/60 focus:border-current focus:bg-black/5 focus:outline-none resize-none"
                   />
                 </div>
 
                 {formError && (
                   <p
                     role="alert"
-                    className="text-sm font-medium text-[#F5F5F5] bg-[#0A0A0A] px-3.5 py-2.5 rounded-lg"
+                    className="text-sm font-medium text-[#F5F5F5] bg-[#0A0A0A] px-3.5 py-2.5 rounded-control"
                   >
                     {formError}
                   </p>
                 )}
 
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <p className="text-xs font-medium text-[#0A0A0A]/80">
+                  <p className="text-xs font-medium opacity-80">
                     {language === 'hi'
                       ? '1 कार्यदिवस के भीतर सीधा उत्तर।'
                       : 'Direct response within 1 business day.'}
                   </p>
                   <button
                     type="submit"
-                    className="px-6 py-3 text-sm font-semibold text-[#00E676] bg-[#0A0A0A] hover:bg-[#161616] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-6 py-3 text-sm font-semibold text-white bg-[#0A0A0A] hover:bg-[#1C1C1C] rounded-control transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {ui.common.requestConsultation}
                   </button>

@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 export type Language = 'en' | 'hi';
 export type LanguagePreference = 'auto' | Language;
 export type ThemeMode = 'dark' | 'light';
+export type DesignTemplate = 'growth' | 'editorial' | 'swiss';
 
 interface PreferencesContextValue {
   language: Language;
@@ -12,12 +13,15 @@ interface PreferencesContextValue {
   theme: ThemeMode;
   toggleTheme: () => void;
   setTheme: (mode: ThemeMode) => void;
+  designTemplate: DesignTemplate;
+  setDesignTemplate: (template: DesignTemplate) => void;
 }
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 
 const LANG_STORAGE_KEY = 'shivay_lang_pref';
 const THEME_STORAGE_KEY = 'shivay_theme_mode';
+const TEMPLATE_STORAGE_KEY = 'shivay_design_template';
 
 function detectBrowserLanguage(): Language {
   if (typeof navigator === 'undefined') return 'en';
@@ -50,6 +54,13 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     return 'dark';
   });
 
+  const [designTemplate, setDesignTemplateState] = useState<DesignTemplate>(() => {
+    if (typeof window === 'undefined') return 'growth';
+    const saved = window.localStorage.getItem(TEMPLATE_STORAGE_KEY);
+    if (saved === 'growth' || saved === 'editorial' || saved === 'swiss') return saved;
+    return 'growth';
+  });
+
   const language: Language =
     languagePreference === 'auto' ? detectedBrowserLanguage : languagePreference;
 
@@ -71,6 +82,15 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     }
   }, [theme]);
 
+  useEffect(() => {
+    document.documentElement.dataset.template = designTemplate;
+    try {
+      window.localStorage.setItem(TEMPLATE_STORAGE_KEY, designTemplate);
+    } catch {
+      // ignore storage errors in restricted iframes
+    }
+  }, [designTemplate]);
+
   const setLanguagePreference = (pref: LanguagePreference) => {
     setLanguagePreferenceState(pref);
     try {
@@ -88,6 +108,10 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
+  const setDesignTemplate = (template: DesignTemplate) => {
+    setDesignTemplateState(template);
+  };
+
   return (
     <PreferencesContext.Provider
       value={{
@@ -98,6 +122,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         theme,
         toggleTheme,
         setTheme,
+        designTemplate,
+        setDesignTemplate,
       }}
     >
       {children}

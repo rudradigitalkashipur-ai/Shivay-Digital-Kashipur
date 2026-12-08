@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
-import { PreferencesProvider } from './context/PreferencesContext';
+import { Headset } from 'lucide-react';
+import { PreferencesProvider, usePreferences } from './context/PreferencesContext';
+import { getUiStrings } from './data/uiStrings';
 import { parseHashRoute, type AppRoute } from './types/routes';
 import { Header } from './components/Header';
 import { PreferencesBar } from './components/PreferencesBar';
 import { Footer } from './components/Footer';
 import { FreeAuditModal } from './components/FreeAuditModal';
+import { LiveAdvisorModal } from './components/LiveAdvisorModal';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { PortfolioPage } from './pages/PortfolioPage';
@@ -17,10 +20,13 @@ import { ContactPage } from './pages/ContactPage';
 import { LegalPage } from './pages/LegalPage';
 
 function AppShell() {
+  const { language } = usePreferences();
+  const ui = getUiStrings(language);
   const [route, setRoute] = useState<AppRoute>(() =>
     parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '')
   );
   const [freeAuditOpen, setFreeAuditOpen] = useState(false);
+  const [liveAdvisorOpen, setLiveAdvisorOpen] = useState(false);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -34,7 +40,12 @@ function AppShell() {
   const renderPage = () => {
     switch (route.page) {
       case 'home':
-        return <HomePage onOpenFreeAudit={() => setFreeAuditOpen(true)} />;
+        return (
+          <HomePage
+            onOpenFreeAudit={() => setFreeAuditOpen(true)}
+            onOpenLiveAdvisor={() => setLiveAdvisorOpen(true)}
+          />
+        );
       case 'services':
         return (
           <ServicesPage
@@ -59,6 +70,7 @@ function AppShell() {
           <ContactPage
             initialServiceId={route.serviceId}
             onOpenFreeAudit={() => setFreeAuditOpen(true)}
+            onOpenLiveAdvisor={() => setLiveAdvisorOpen(true)}
           />
         );
       case 'legal':
@@ -69,13 +81,22 @@ function AppShell() {
   return (
     <div
       id="top"
-      className="min-h-screen bg-[#FAFAFA] text-[#0A0A0A] dark:bg-[#0A0A0A] dark:text-[#F5F5F5] flex flex-col transition-colors"
+      className="min-h-screen bg-[var(--tpl-canvas)] text-[var(--tpl-ink)] flex flex-col transition-colors"
     >
       <Header currentRoute={route} />
       <PreferencesBar />
       <main className="flex-1">{renderPage()}</main>
       <Footer />
+      <button
+        type="button"
+        onClick={() => setLiveAdvisorOpen(true)}
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 h-11 px-4 text-sm font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control shadow-lg border border-black/15 dark:border-white/15 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <Headset className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <span>{ui.liveAdvisor.triggerLabel}</span>
+      </button>
       <FreeAuditModal open={freeAuditOpen} onClose={() => setFreeAuditOpen(false)} />
+      <LiveAdvisorModal open={liveAdvisorOpen} onClose={() => setLiveAdvisorOpen(false)} />
     </div>
   );
 }

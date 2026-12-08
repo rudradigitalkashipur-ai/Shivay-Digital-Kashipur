@@ -74,7 +74,7 @@ export function PortfolioPage() {
           <div
             role="group"
             aria-label="Filter portfolio projects by category"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-neutral-800 dark:bg-[#E5E5E5] rounded-lg self-start"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-neutral-800 dark:bg-[#E5E5E5] rounded-control self-start"
           >
             {portfolioFilters.map((item) => {
               const active = filter === item.id;
@@ -84,9 +84,9 @@ export function PortfolioPage() {
                   type="button"
                   onClick={() => setFilter(item.id)}
                   aria-pressed={active}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-[#00E676] text-[#0A0A0A] font-semibold'
+                      ? 'bg-accent text-on-accent font-semibold'
                       : 'text-neutral-300 dark:text-[#404040] hover:text-white dark:hover:text-[#0A0A0A]'
                   }`}
                 >
@@ -104,7 +104,7 @@ export function PortfolioPage() {
           return (
             <article
               key={project.id}
-              className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
+              className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
             >
               <div
                 className={`lg:col-span-6 aspect-4/3 lg:aspect-auto overflow-hidden ${
@@ -160,7 +160,7 @@ export function PortfolioPage() {
 
                 <div className="mt-6 pt-5 border-t border-neutral-200 dark:border-[#2E2E2E] flex flex-wrap items-baseline gap-6">
                   <div>
-                    <p className="font-mono tabular-nums text-3xl font-bold text-emerald-700 dark:text-[#00E676]">
+                    <p className="font-mono tabular-nums text-3xl font-bold text-accent-ink">
                       {project.metricValue}
                     </p>
                     <p className="mt-1 text-xs text-neutral-500 dark:text-[#A3A3A3]">
@@ -174,7 +174,7 @@ export function PortfolioPage() {
                 <button
                   type="button"
                   onClick={() => navigateTo({ page: 'project', projectId: project.id })}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-[#00E676] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
                 >
                   {ui.common.openProjectPage}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -188,7 +188,7 @@ export function PortfolioPage() {
                       serviceId: project.recommendedServiceId || services[0].id,
                     })
                   }
-                  className="px-4 py-2 text-xs font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {language === 'hi' ? 'संबंधित सेवा देखें' : 'Explore Related Service'}
                 </button>

@@ -34,7 +34,7 @@ export function LegalPage({ docId }: LegalPageProps) {
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Policy Directory Navigation */}
-          <aside className="lg:col-span-4 bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-2xl p-5 space-y-2">
+          <aside className="lg:col-span-4 bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card p-5 space-y-2">
             <p className="px-3 py-1 text-xs font-medium text-neutral-500 dark:text-[#A3A3A3]">
               {language === 'hi' ? 'कानूनी दस्तावेज़' : 'Legal Documents'}
             </p>
@@ -47,9 +47,9 @@ export function LegalPage({ docId }: LegalPageProps) {
                     key={id}
                     href={buildHashUrl({ page: 'legal', docId: id })}
                     aria-current={active ? 'page' : undefined}
-                    className={`px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
+                    className={`px-3 py-2.5 text-sm font-medium rounded-control transition-colors ${
                       active
-                        ? 'bg-[#00E676] text-[#0A0A0A] font-semibold'
+                        ? 'bg-accent text-on-accent font-semibold'
                         : 'text-neutral-700 dark:text-[#D4D4D4] hover:bg-neutral-200 dark:hover:bg-[#242424]'
                     }`}
                   >
@@ -63,7 +63,7 @@ export function LegalPage({ docId }: LegalPageProps) {
               <button
                 type="button"
                 onClick={() => navigateTo({ page: 'home' })}
-                className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-neutral-600 dark:text-[#A3A3A3] hover:text-emerald-700 dark:hover:text-[#00E676] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-neutral-600 dark:text-[#A3A3A3] hover:text-accent-ink transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 {language === 'hi' ? 'होम पेज पर लौटें' : 'Return Home'}
@@ -72,9 +72,9 @@ export function LegalPage({ docId }: LegalPageProps) {
           </aside>
 
           {/* Policy Document Body */}
-          <article className="lg:col-span-8 bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-2xl p-6 sm:p-10 space-y-6">
+          <article className="lg:col-span-8 bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card p-6 sm:p-10 space-y-6">
             <div className="pb-5 border-b border-neutral-200 dark:border-[#2E2E2E]">
-              <p className="text-xs text-emerald-700 dark:text-[#00E676] font-mono">
+              <p className="text-xs text-accent-ink font-mono">
                 {activeDoc.updated}
               </p>
               <h2 className="mt-1 font-display text-2xl font-bold">{activeDoc.title}</h2>
@@ -92,7 +92,7 @@ export function LegalPage({ docId }: LegalPageProps) {
                 : 'Questions regarding this policy can be directed to'}{' '}
               <a
                 href={`mailto:${AGENCY_CONTACT.email}`}
-                className="text-emerald-700 dark:text-[#00E676] hover:underline underline-offset-4"
+                className="text-accent-ink hover:underline underline-offset-4"
               >
                 {AGENCY_CONTACT.email}
               </a>{' '}

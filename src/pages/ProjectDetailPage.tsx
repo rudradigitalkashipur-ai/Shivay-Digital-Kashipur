@@ -24,7 +24,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
         <button
           type="button"
           onClick={() => navigateTo({ page: 'portfolio' })}
-          className="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 dark:text-[#A3A3A3] hover:text-emerald-700 dark:hover:text-[#00E676] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 dark:text-[#A3A3A3] hover:text-accent-ink transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           {language === 'hi' ? 'पोर्टफोलियो पर वापस जाएं' : 'Back to Portfolio'}
@@ -49,7 +49,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
           </p>
         </header>
 
-        <div className="mt-8 overflow-hidden rounded-2xl border border-neutral-200 dark:border-[#333333] aspect-16/10 bg-neutral-100 dark:bg-[#161616]">
+        <div className="mt-8 overflow-hidden rounded-card border border-neutral-200 dark:border-[#333333] aspect-16/10 bg-neutral-100 dark:bg-[#161616]">
           <ResilientImage
             src={project.image}
             alt={project.imageAlt}
@@ -63,7 +63,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             <p className="text-xs text-neutral-500 dark:text-[#A3A3A3]">
               {language === 'hi' ? 'प्रमाणित परिणाम' : 'Measured Outcome'}
             </p>
-            <p className="mt-1 font-mono tabular-nums text-3xl font-bold text-emerald-700 dark:text-[#00E676]">
+            <p className="mt-1 font-mono tabular-nums text-3xl font-bold text-accent-ink">
               {project.metricValue}
             </p>
           </div>
@@ -102,7 +102,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             </section>
           </div>
 
-          <aside className="lg:col-span-5 bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <aside className="lg:col-span-5 bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div>
               <h2 className="font-display text-lg font-bold">
                 {language === 'hi' ? 'शामिल डिलीवरेबल्स' : 'Scope Deliverables'}
@@ -114,7 +114,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                     className="text-sm text-neutral-700 dark:text-[#D4D4D4] flex items-baseline gap-2.5"
                   >
                     <span
-                      className="font-mono text-xs text-emerald-700 dark:text-[#00E676] shrink-0"
+                      className="font-mono text-xs text-accent-ink shrink-0"
                       aria-hidden="true"
                     >
                       —
@@ -134,7 +134,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                     serviceId: project.recommendedServiceId || services[0].id,
                   })
                 }
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control transition-colors whitespace-nowrap cursor-pointer"
               >
                 {language === 'hi'
                   ? 'अपने व्यवसाय के लिए ऐसा ही प्रोजेक्ट मांगें'
@@ -152,7 +152,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
           <button
             type="button"
             onClick={() => navigateTo({ page: 'project', projectId: nextProject.id })}
-            className="inline-flex items-center gap-2 text-base font-display font-bold hover:text-emerald-700 dark:hover:text-[#00E676] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-base font-display font-bold hover:text-accent-ink transition-colors cursor-pointer"
           >
             {nextProject.client}: {nextProject.title}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

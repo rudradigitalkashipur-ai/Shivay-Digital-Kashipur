@@ -1,4 +1,4 @@
-import { ArrowRight, ClipboardCheck, MessageCircle } from 'lucide-react';
+import { ArrowRight, ClipboardCheck, ExternalLink, Headset, MapPin, MessageCircle } from 'lucide-react';
 import { AGENCY_CONTACT, buildWhatsAppUrl, getServices } from '../data/agencyData';
 import { getUiStrings } from '../data/uiStrings';
 import { usePreferences } from '../context/PreferencesContext';
@@ -9,9 +9,10 @@ import { PageKnowledgeBase } from '../components/PageKnowledgeBase';
 interface ContactPageProps {
   initialServiceId?: string;
   onOpenFreeAudit: () => void;
+  onOpenLiveAdvisor: () => void;
 }
 
-export function ContactPage({ initialServiceId, onOpenFreeAudit }: ContactPageProps) {
+export function ContactPage({ initialServiceId, onOpenFreeAudit, onOpenLiveAdvisor }: ContactPageProps) {
   const { language } = usePreferences();
   const services = getServices(language);
   const ui = getUiStrings(language);
@@ -32,7 +33,7 @@ export function ContactPage({ initialServiceId, onOpenFreeAudit }: ContactPagePr
               className="mt-2 font-display text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-[1.06] tracking-tight"
               style={{ textWrap: 'balance' }}
             >
-              {language === 'hi' ? 'Shivay डिजिटल एजेंसी से जुड़ें' : 'Connect With Shivay'}
+              {language === 'hi' ? 'Shivay Growth Studio से जुड़ें' : 'Connect With Shivay Growth Studio'}
             </h1>
             <p className="mt-4 text-base sm:text-lg text-neutral-300 dark:text-[#404040] leading-relaxed">
               {language === 'hi'
@@ -44,8 +45,17 @@ export function ContactPage({ initialServiceId, onOpenFreeAudit }: ContactPagePr
           <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
             <button
               type="button"
+              onClick={onOpenLiveAdvisor}
+              className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Headset className="w-4 h-4" aria-hidden="true" />
+              {ui.liveAdvisor.triggerLabel}
+            </button>
+
+            <button
+              type="button"
               onClick={onOpenFreeAudit}
-              className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#F5F5F5] dark:text-[#0A0A0A] border border-neutral-600 dark:border-[#B8B8B8] hover:border-accent rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
               {ui.hero.freeAuditBtn}
@@ -54,10 +64,10 @@ export function ContactPage({ initialServiceId, onOpenFreeAudit }: ContactPagePr
             <button
               type="button"
               onClick={() => navigateTo({ page: 'services' })}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#F5F5F5] bg-neutral-800 dark:bg-[#0A0A0A] hover:bg-neutral-700 dark:hover:bg-[#262626] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#F5F5F5] bg-neutral-800 dark:bg-[#0A0A0A] hover:bg-neutral-700 dark:hover:bg-[#262626] rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {ui.common.exploreAllServices}
-              <ArrowRight className="w-4 h-4 text-[#00E676]" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-white dark:text-accent-ink" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -70,24 +80,36 @@ export function ContactPage({ initialServiceId, onOpenFreeAudit }: ContactPagePr
 
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-2xl p-6 space-y-2">
+          <div className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card p-6 space-y-2.5">
             <p className="text-xs font-medium text-neutral-500 dark:text-[#A3A3A3]">
-              {language === 'hi' ? 'यूएस संपर्क डेस्क' : 'North America Desk'}
+              {language === 'hi' ? 'एजेंसी कार्यालय' : 'Agency Office'}
             </p>
-            <h2 className="font-display text-lg font-bold">California Studio</h2>
-            <p className="text-sm text-neutral-600 dark:text-[#B8B8B8]">
+            <h2 className="font-display text-lg font-bold">{AGENCY_CONTACT.fullName}</h2>
+            <p className="text-sm font-medium text-neutral-800 dark:text-[#E5E5E5]">
               {AGENCY_CONTACT.addressLine1}
             </p>
             <p className="text-sm text-neutral-600 dark:text-[#B8B8B8]">
               {AGENCY_CONTACT.addressLine2}
             </p>
+            <div className="pt-1">
+              <a
+                href={AGENCY_CONTACT.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink hover:underline underline-offset-4"
+              >
+                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                {language === 'hi' ? 'Yash Cloth House लोकेशन देखें' : 'Yash Cloth House on Google Maps'}
+                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
-          <div className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-2xl p-6 space-y-2">
+          <div className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card p-6 space-y-2">
             <p className="text-xs font-medium text-neutral-500 dark:text-[#A3A3A3]">
-              {language === 'hi' ? 'भारत संचालन केंद्र' : 'India Operations Hub'}
+              {language === 'hi' ? 'भारत संचालन केंद्र' : 'Operations & Hours'}
             </p>
-            <h2 className="font-display text-lg font-bold">Kashipur Division</h2>
+            <h2 className="font-display text-lg font-bold">Kashipur, Uttarakhand</h2>
             <p className="text-sm text-neutral-600 dark:text-[#B8B8B8]">
               {AGENCY_CONTACT.regionalOrigin}
             </p>
@@ -96,7 +118,7 @@ export function ContactPage({ initialServiceId, onOpenFreeAudit }: ContactPagePr
             </p>
           </div>
 
-          <div className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-2xl p-6 space-y-2.5">
+          <div className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card p-6 space-y-2.5">
             <p className="text-xs font-medium text-neutral-500 dark:text-[#A3A3A3]">
               {language === 'hi' ? 'त्वरित संपर्क चैनल' : 'Direct Channels'}
             </p>
@@ -106,23 +128,55 @@ export function ContactPage({ initialServiceId, onOpenFreeAudit }: ContactPagePr
             <p className="text-sm">
               <a
                 href={`mailto:${AGENCY_CONTACT.email}`}
-                className="text-emerald-700 dark:text-[#00E676] hover:underline underline-offset-4"
+                className="text-accent-ink hover:underline underline-offset-4"
               >
                 {AGENCY_CONTACT.email}
               </a>
             </p>
-            <p className="text-sm font-mono tabular-nums text-neutral-700 dark:text-[#D4D4D4]">
-              {AGENCY_CONTACT.phone}
-            </p>
-            <a
-              href={buildWhatsAppUrl(ui.common.whatsappGreeting)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-[#00E676] hover:underline underline-offset-4 pt-1"
-            >
-              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-              {ui.hero.whatsappBtn}
-            </a>
+            <div className="space-y-1 text-sm font-mono tabular-nums text-neutral-700 dark:text-[#D4D4D4]">
+              <p>
+                <a href={AGENCY_CONTACT.phoneHref} className="hover:underline underline-offset-4">
+                  {AGENCY_CONTACT.whatsappBusinessDisplay}
+                </a>{' '}
+                <span className="font-sans text-xs text-neutral-500 dark:text-[#A3A3A3]">
+                  ({language === 'hi' ? 'WhatsApp बिज़नेस' : 'WhatsApp Business'})
+                </span>
+              </p>
+              <p>
+                <a
+                  href={AGENCY_CONTACT.secondaryPhoneHref}
+                  className="hover:underline underline-offset-4"
+                >
+                  {AGENCY_CONTACT.whatsappSecondaryDisplay}
+                </a>{' '}
+                <span className="font-sans text-xs text-neutral-500 dark:text-[#A3A3A3]">
+                  (WhatsApp)
+                </span>
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <a
+                href={buildWhatsAppUrl(ui.common.whatsappGreeting, AGENCY_CONTACT.whatsappNumber)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink hover:underline underline-offset-4"
+              >
+                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                {language === 'hi' ? 'WhatsApp बिज़नेस' : 'WhatsApp Business'}
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  ui.common.whatsappGreeting,
+                  AGENCY_CONTACT.whatsappSecondaryNumber
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink hover:underline underline-offset-4"
+              >
+                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                {language === 'hi' ? 'WhatsApp चैट' : 'WhatsApp'}
+              </a>
+            </div>
           </div>
         </div>
       </section>

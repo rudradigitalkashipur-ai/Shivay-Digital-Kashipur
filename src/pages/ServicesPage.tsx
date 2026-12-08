@@ -128,7 +128,7 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
             <button
               type="button"
               onClick={onOpenFreeAudit}
-              className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
               {ui.hero.freeAuditBtn}
@@ -140,7 +140,7 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
               className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#F5F5F5] bg-neutral-800 dark:bg-[#0A0A0A] hover:bg-neutral-700 dark:hover:bg-[#262626] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {ui.common.requestConsultation}
-              <ArrowRight className="w-4 h-4 text-[#00E676]" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-white dark:text-accent-ink" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -152,7 +152,7 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
           <div
             role="group"
             aria-label="Filter services by pillar"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-neutral-100 dark:bg-[#161616] border border-neutral-200 dark:border-[#2E2E2E] rounded-lg self-start"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-neutral-100 dark:bg-[#161616] border border-neutral-200 dark:border-[#2E2E2E] rounded-control self-start"
           >
             {pillarTabs.map((tab) => {
               const active = pillarFilter === tab.id;
@@ -162,9 +162,9 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
                   type="button"
                   onClick={() => setPillarFilter(tab.id)}
                   aria-pressed={active}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-[#00E676] text-[#0A0A0A] font-semibold'
+                      ? 'bg-accent text-on-accent font-semibold'
                       : 'text-neutral-600 dark:text-[#B8B8B8] hover:text-[#0A0A0A] dark:hover:text-[#F5F5F5]'
                   }`}
                 >
@@ -182,7 +182,7 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-[#00E676] hover:underline underline-offset-4 whitespace-nowrap"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-accent-ink hover:underline underline-offset-4 whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4" aria-hidden="true" />
             {language === 'hi'
@@ -197,16 +197,16 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
             return (
               <article
                 key={service.id}
-                className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between border transition-colors ${
+                className={`rounded-card p-6 sm:p-8 flex flex-col justify-between border transition-colors ${
                   selected
-                    ? 'bg-emerald-50/40 dark:bg-[#161616] border-[#00E676]'
+                    ? 'bg-accent-tint border-accent'
                     : 'bg-neutral-50 dark:bg-[#141414] border-neutral-200 dark:border-[#333333] hover:border-neutral-400 dark:hover:border-[#555555]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 text-xs text-neutral-500 dark:text-[#A3A3A3]">
                     <span>{service.tagline}</span>
-                    <span className="font-mono text-emerald-700 dark:text-[#00E676] font-semibold">
+                    <span className="font-mono text-accent-ink font-semibold">
                       {service.pillar}
                     </span>
                   </div>
@@ -220,7 +220,7 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
                   </p>
 
                   <div className="mt-4 pt-4 border-t border-neutral-200 dark:border-[#2E2E2E]">
-                    <p className="text-xs font-semibold text-emerald-700 dark:text-[#00E676]">
+                    <p className="text-xs font-semibold text-accent-ink">
                       {ui.common.problemSolvedLabel}
                     </p>
                     <p className="mt-1 text-xs sm:text-sm text-neutral-700 dark:text-[#D4D4D4]">
@@ -235,7 +235,7 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
                         className="text-sm text-neutral-700 dark:text-[#D4D4D4] flex items-baseline gap-2.5"
                       >
                         <span
-                          className="font-mono text-xs text-emerald-700 dark:text-[#00E676] shrink-0"
+                          className="font-mono text-xs text-accent-ink shrink-0"
                           aria-hidden="true"
                         >
                           —
@@ -252,8 +252,8 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
                     onClick={() => setSelectedServiceId(service.id)}
                     className={`text-xs font-semibold cursor-pointer whitespace-nowrap ${
                       selected
-                        ? 'text-emerald-700 dark:text-[#00E676]'
-                        : 'text-neutral-700 dark:text-[#D4D4D4] hover:text-emerald-700 dark:hover:text-[#00E676] hover:underline underline-offset-4'
+                        ? 'text-accent-ink'
+                        : 'text-neutral-700 dark:text-[#D4D4D4] hover:text-accent-ink hover:underline underline-offset-4'
                     }`}
                   >
                     {selected
@@ -266,7 +266,7 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
                   <button
                     type="button"
                     onClick={() => navigateTo({ page: 'contact', serviceId: service.id })}
-                    className="px-4 py-2 text-xs font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {ui.common.inquireNow}
                   </button>
@@ -277,14 +277,14 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
         </div>
 
         {/* Selected Service Detailed Specification Panel */}
-        <div className="bg-neutral-50 dark:bg-[#161616] border border-neutral-300 dark:border-[#454545] rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="bg-neutral-50 dark:bg-[#161616] border border-neutral-300 dark:border-[#454545] rounded-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-500 dark:text-[#A3A3A3]">
               <span>
                 {language === 'hi' ? 'सेवा का विस्तृत विवरण' : 'Service Specification'}
               </span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono text-emerald-700 dark:text-[#00E676] font-semibold">
+              <span className="font-mono text-accent-ink font-semibold">
                 {activeService.index} · {activeService.pillar}
               </span>
             </div>
@@ -313,7 +313,7 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
                     className="text-sm text-neutral-700 dark:text-[#D4D4D4] flex items-baseline gap-2.5"
                   >
                     <span
-                      className="font-mono text-xs text-emerald-700 dark:text-[#00E676] shrink-0"
+                      className="font-mono text-xs text-accent-ink shrink-0"
                       aria-hidden="true"
                     >
                       —
@@ -333,7 +333,7 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
               <h3 className="mt-1 font-display text-lg font-bold text-[#0A0A0A] dark:text-[#F5F5F5]">
                 {relatedProject.client}: {relatedProject.title}
               </h3>
-              <p className="mt-2 font-mono tabular-nums text-2xl font-bold text-emerald-700 dark:text-[#00E676]">
+              <p className="mt-2 font-mono tabular-nums text-2xl font-bold text-accent-ink">
                 {relatedProject.metricValue}{' '}
                 <span className="text-xs font-sans font-normal text-neutral-500 dark:text-[#A3A3A3]">
                   {relatedProject.metricLabel}
@@ -345,14 +345,14 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
               <button
                 type="button"
                 onClick={() => navigateTo({ page: 'project', projectId: relatedProject.id })}
-                className="text-xs font-medium text-neutral-700 dark:text-[#D4D4D4] hover:text-emerald-700 dark:hover:text-[#00E676] hover:underline underline-offset-4 cursor-pointer"
+                className="text-xs font-medium text-neutral-700 dark:text-[#D4D4D4] hover:text-accent-ink hover:underline underline-offset-4 cursor-pointer"
               >
                 {ui.common.readCaseStudy}
               </button>
               <button
                 type="button"
                 onClick={() => navigateTo({ page: 'contact', serviceId: activeService.id })}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {ui.common.requestProposal}
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -373,9 +373,9 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
             {deliveryProcess.map((item) => (
               <div
                 key={item.step}
-                className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-2xl p-6 space-y-2.5"
+                className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card p-6 space-y-2.5"
               >
-                <p className="font-mono text-xs text-emerald-700 dark:text-[#00E676]">{item.step}</p>
+                <p className="font-mono text-xs text-accent-ink">{item.step}</p>
                 <h3 className="font-display text-lg font-bold text-[#0A0A0A] dark:text-[#F5F5F5]">
                   {item.title}
                 </h3>

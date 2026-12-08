@@ -24,7 +24,7 @@ export function ArticleDetailPage({ articleId }: ArticleDetailPageProps) {
         <button
           type="button"
           onClick={() => navigateTo({ page: 'blog' })}
-          className="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 dark:text-[#A3A3A3] hover:text-emerald-700 dark:hover:text-[#00E676] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 dark:text-[#A3A3A3] hover:text-accent-ink transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           {language === 'hi' ? 'नॉलेज बेस पर वापस जाएं' : 'Back to Knowledge Base'}
@@ -38,7 +38,7 @@ export function ArticleDetailPage({ articleId }: ArticleDetailPageProps) {
             <span aria-hidden="true">·</span>
             <span>{article.publishedLabel}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums text-emerald-700 dark:text-[#00E676]">
+            <span className="font-mono tabular-nums text-accent-ink">
               {article.readTime}
             </span>
           </div>
@@ -54,7 +54,7 @@ export function ArticleDetailPage({ articleId }: ArticleDetailPageProps) {
         </header>
 
         {article.coverImage && (
-          <div className="mt-8 overflow-hidden rounded-2xl border border-neutral-200 dark:border-[#333333] aspect-video bg-neutral-100 dark:bg-[#161616]">
+          <div className="mt-8 overflow-hidden rounded-card border border-neutral-200 dark:border-[#333333] aspect-video bg-neutral-100 dark:bg-[#161616]">
             <ResilientImage
               src={article.coverImage}
               alt={article.coverAlt || article.title}
@@ -80,7 +80,7 @@ export function ArticleDetailPage({ articleId }: ArticleDetailPageProps) {
           ))}
         </div>
 
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-12 p-6 sm:p-8 rounded-card bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="font-display text-lg font-bold">
               {language === 'hi'
@@ -96,7 +96,7 @@ export function ArticleDetailPage({ articleId }: ArticleDetailPageProps) {
           <button
             type="button"
             onClick={() => navigateTo({ page: 'contact', serviceId: services[0].id })}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
           >
             {ui.common.requestConsultation}
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -112,7 +112,7 @@ export function ArticleDetailPage({ articleId }: ArticleDetailPageProps) {
               {related.slice(0, 2).map((item) => (
                 <article
                   key={item.id}
-                  className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-2xl p-6 flex flex-col justify-between"
+                  className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card p-6 flex flex-col justify-between"
                 >
                   <div>
                     <p className="text-xs text-neutral-500 dark:text-[#A3A3A3]">
@@ -124,7 +124,7 @@ export function ArticleDetailPage({ articleId }: ArticleDetailPageProps) {
                   <button
                     type="button"
                     onClick={() => navigateTo({ page: 'post', articleId: item.id })}
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-[#00E676] hover:underline underline-offset-4 cursor-pointer self-start"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink hover:underline underline-offset-4 cursor-pointer self-start"
                   >
                     {ui.common.readFullBrief}
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

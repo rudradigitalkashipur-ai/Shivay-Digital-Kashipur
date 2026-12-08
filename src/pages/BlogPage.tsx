@@ -61,7 +61,7 @@ export function BlogPage() {
           <div
             role="group"
             aria-label="Filter insights by topic"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-neutral-100 dark:bg-[#161616] border border-neutral-200 dark:border-[#2E2E2E] rounded-lg self-start"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-neutral-100 dark:bg-[#161616] border border-neutral-200 dark:border-[#2E2E2E] rounded-control self-start"
           >
             {topicFilters.map((topic) => {
               const active = topicFilter === topic.id;
@@ -71,9 +71,9 @@ export function BlogPage() {
                   type="button"
                   onClick={() => setTopicFilter(topic.id)}
                   aria-pressed={active}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-control transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-[#00E676] text-[#0A0A0A] font-semibold'
+                      ? 'bg-accent text-on-accent font-semibold'
                       : 'text-neutral-600 dark:text-[#B8B8B8] hover:text-[#0A0A0A] dark:hover:text-[#F5F5F5]'
                   }`}
                 >
@@ -94,13 +94,13 @@ export function BlogPage() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={language === 'hi' ? 'नॉलेज बेस में खोजें...' : 'Search knowledge base...'}
               aria-label="Search insights"
-              className="w-full pl-10 pr-4 py-2 text-sm bg-neutral-50 dark:bg-[#161616] border border-neutral-300 dark:border-[#333333] rounded-lg text-[#0A0A0A] dark:text-[#F5F5F5] placeholder:text-neutral-400 dark:placeholder:text-[#737373] focus:border-[#00E676] focus:outline-none"
+              className="w-full pl-10 pr-4 py-2 text-sm bg-neutral-50 dark:bg-[#161616] border border-neutral-300 dark:border-[#333333] rounded-control text-[#0A0A0A] dark:text-[#F5F5F5] placeholder:text-neutral-400 dark:placeholder:text-[#737373] focus:border-accent focus:outline-none"
             />
           </div>
         </div>
 
         {filteredArticles.length === 0 ? (
-          <div className="py-14 text-center border border-neutral-200 dark:border-[#262626] rounded-2xl mt-8 bg-neutral-50 dark:bg-[#161616]">
+          <div className="py-14 text-center border border-neutral-200 dark:border-[#262626] rounded-card mt-8 bg-neutral-50 dark:bg-[#161616]">
             <p className="text-base text-neutral-700 dark:text-[#D4D4D4]">
               {language === 'hi'
                 ? `“${searchQuery}” से मेल खाने वाला कोई लेख नहीं मिला।`
@@ -112,7 +112,7 @@ export function BlogPage() {
                 setTopicFilter('All');
                 setSearchQuery('');
               }}
-              className="mt-4 px-4 py-2 text-xs font-semibold text-[#0A0A0A] bg-[#00E676] hover:bg-[#02D87B] rounded-lg cursor-pointer"
+              className="mt-4 px-4 py-2 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-control cursor-pointer"
             >
               {language === 'hi' ? 'फ़िल्टर रीसेट करें' : 'Reset Filters'}
             </button>
@@ -122,7 +122,7 @@ export function BlogPage() {
             {filteredArticles.map((article) => (
               <article
                 key={article.id}
-                className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-2xl overflow-hidden flex flex-col justify-between"
+                className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   <div className="aspect-video overflow-hidden bg-neutral-200 dark:bg-[#0A0A0A] border-b border-neutral-200 dark:border-[#2E2E2E]">
@@ -137,7 +137,7 @@ export function BlogPage() {
                     <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-[#A3A3A3]">
                       <span>{article.topic}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono tabular-nums text-emerald-700 dark:text-[#00E676]">
+                      <span className="font-mono tabular-nums text-accent-ink">
                         {article.readTime}
                       </span>
                     </div>
@@ -157,7 +157,7 @@ export function BlogPage() {
                   <button
                     type="button"
                     onClick={() => navigateTo({ page: 'post', articleId: article.id })}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-[#00E676] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink hover:underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     {ui.common.readFullBrief}
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -33,7 +33,7 @@ export function PageKnowledgeBase({ pageKey }: PageKnowledgeBaseProps) {
         {/* Explanation & Problems Solved */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-3">
-            <p className="text-xs font-medium text-emerald-700 dark:text-[#00E676]">
+            <p className="text-xs font-medium text-accent-ink">
               {kb.kicker}
             </p>
             <h2
@@ -58,7 +58,7 @@ export function PageKnowledgeBase({ pageKey }: PageKnowledgeBaseProps) {
               {kb.problemsSolved.map((item) => (
                 <div
                   key={item.problem}
-                  className="p-5 rounded-xl bg-white dark:bg-[#181818] border border-neutral-200 dark:border-[#2E2E2E] grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start"
+                  className="p-5 rounded-card bg-white dark:bg-[#181818] border border-neutral-200 dark:border-[#2E2E2E] grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start"
                 >
                   <div className="sm:col-span-5 space-y-1">
                     <span className="text-xs font-semibold text-neutral-500 dark:text-[#A3A3A3]">
@@ -69,7 +69,7 @@ export function PageKnowledgeBase({ pageKey }: PageKnowledgeBaseProps) {
                     </p>
                   </div>
                   <div className="sm:col-span-7 space-y-1 sm:pl-5 sm:border-l border-neutral-200 dark:border-[#2E2E2E]">
-                    <span className="text-xs font-semibold text-emerald-700 dark:text-[#00E676]">
+                    <span className="text-xs font-semibold text-accent-ink">
                       {ui.knowledgeBase.solutionTag}
                     </span>
                     <p className="text-sm text-neutral-700 dark:text-[#D4D4D4] leading-relaxed">
@@ -92,7 +92,7 @@ export function PageKnowledgeBase({ pageKey }: PageKnowledgeBaseProps) {
               <button
                 type="button"
                 onClick={() => navigateTo({ page: 'blog' })}
-                className="text-xs font-semibold text-emerald-700 dark:text-[#00E676] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                className="text-xs font-semibold text-accent-ink hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
               >
                 {ui.common.viewAllInsights}
               </button>
@@ -102,12 +102,12 @@ export function PageKnowledgeBase({ pageKey }: PageKnowledgeBaseProps) {
               {relatedArticles.map((article) => (
                 <article
                   key={article.id}
-                  className="p-5 rounded-xl bg-white dark:bg-[#181818] border border-neutral-200 dark:border-[#2E2E2E] flex flex-col justify-between space-y-4"
+                  className="p-5 rounded-card bg-white dark:bg-[#181818] border border-neutral-200 dark:border-[#2E2E2E] flex flex-col justify-between space-y-4"
                 >
                   <div>
                     <p className="text-xs text-neutral-500 dark:text-[#A3A3A3]">
                       {article.topic} ·{' '}
-                      <span className="font-mono tabular-nums text-emerald-700 dark:text-[#00E676]">
+                      <span className="font-mono tabular-nums text-accent-ink">
                         {article.readTime}
                       </span>
                     </p>
@@ -122,7 +122,7 @@ export function PageKnowledgeBase({ pageKey }: PageKnowledgeBaseProps) {
                   <button
                     type="button"
                     onClick={() => navigateTo({ page: 'post', articleId: article.id })}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-[#00E676] hover:underline underline-offset-4 cursor-pointer self-start"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink hover:underline underline-offset-4 cursor-pointer self-start"
                   >
                     {ui.common.readArticle}
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -142,10 +142,10 @@ export function PageKnowledgeBase({ pageKey }: PageKnowledgeBaseProps) {
                   key={link.route.page}
                   href={buildHashUrl(link.route)}
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                  className="px-3.5 py-2.5 rounded-lg bg-white dark:bg-[#181818] border border-neutral-200 dark:border-[#2E2E2E] hover:border-[#00E676] text-xs sm:text-sm font-medium text-[#0A0A0A] dark:text-[#F5F5F5] flex items-center justify-between gap-2 transition-colors whitespace-nowrap"
+                  className="px-3.5 py-2.5 rounded-control bg-white dark:bg-[#181818] border border-neutral-200 dark:border-[#2E2E2E] hover:border-accent text-xs sm:text-sm font-medium text-[#0A0A0A] dark:text-[#F5F5F5] flex items-center justify-between gap-2 transition-colors whitespace-nowrap"
                 >
                   <span className="truncate">{link.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-emerald-700 dark:text-[#00E676] shrink-0" aria-hidden="true" />
+                  <ArrowRight className="w-3.5 h-3.5 text-accent-ink shrink-0" aria-hidden="true" />
                 </a>
               ))}
             </div>
