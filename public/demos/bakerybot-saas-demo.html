@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BakeryBot SaaS Suite — Devidass Confectionery &amp; Bakers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FFFDF9',
+              100: '#FDF8F0',
+              200: '#F7EDE0',
+              300: '#EFE0CA',
+            },
+            cocoa: {
+              700: '#5C3A28',
+              800: '#432818',
+              900: '#2C1810',
+            },
+            berry: {
+              500: '#C83E59',
+              600: '#A92D46',
+              700: '#882035',
+            },
+            gold: {
+              400: '#E5B25D',
+              500: '#D49A3A',
+              600: '#B57F27',
+            },
+            whatsapp: {
+              50: '#ECE5DD',
+              100: '#DCF8C6',
+              500: '#25D366',
+              600: '#128C7E',
+              700: '#075E54',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6C7B8;
+      border-radius: 9999px;
+    }
+    .wa-wallpaper {
+      background-color: #EFEAE2;
+      background-image: radial-gradient(#D5CCC1 0.85px, transparent 0.85px);
+      background-size: 16px 16px;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream-100 text-cocoa-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Header -->
+  <header class="bg-cocoa-900 text-cream-50 sticky top-0 z-40 shadow-md border-b border-cocoa-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-500 to-berry-600 flex items-center justify-center text-white text-lg font-bold shadow">
+          🤖
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base tracking-tight font-serif">BakeryBot SaaS Suite</h1>
+            <span class="text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full">
+              Live AI Agent &amp; CRM
+            </span>
+          </div>
+          <p class="text-xs text-cream-200/80">Devidass Confectionery &amp; Bakers • Patel Nagar, Kashipur</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex bg-cocoa-800 p-1 rounded-xl border border-cocoa-700">
+          <button type="button" onclick="switchView('customer')" id="btn-view-customer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-500 text-cocoa-900 shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-store"></i>
+            <span>Customer Widget</span>
+          </button>
+          <button type="button" onclick="switchView('admin')" id="btn-view-admin" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-cream-200 hover:text-white transition flex items-center gap-1.5">
+            <i class="fa-solid fa-headset"></i>
+            <span>Baker CRM Inbox</span>
+            <span id="unread-badge" class="bg-berry-600 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">3</span>
+          </button>
+        </div>
+        <button type="button" onclick="resetBotDemo()" class="text-xs bg-cocoa-800 hover:bg-cocoa-700 border border-cocoa-700 text-cream-200 px-3 py-2 rounded-xl transition">
+          Reset Demo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- View 1: Customer Widget Simulator -->
+  <main id="view-customer" class="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 space-y-6">
+    <div class="text-center max-w-2xl mx-auto space-y-2">
+      <span class="text-xs font-bold uppercase tracking-widest text-berry-600 bg-berry-500/10 px-3 py-1 rounded-full">
+        WhatsApp &amp; Web AI Lead Capture Bot
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold font-serif text-cocoa-900">
+        Devidass Bakery AI Assistant &amp; Cake Configurator
+      </h2>
+      <p class="text-xs sm:text-sm text-cocoa-700">
+        Test how local customers chat in Hindi or English, configure custom birthday/anniversary cakes, and auto-dispatch inquiries to the bakery WhatsApp inbox.
+      </p>
+    </div>
+
+    <!-- Customer Interactive UI Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Left Configurator (6 cols) -->
+      <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-cream-300 space-y-4">
+        <h3 class="font-serif font-bold text-lg text-cocoa-900 flex items-center gap-2">
+          <i class="fa-solid fa-cake-candles text-gold-600"></i>
+          <span>Custom Cake &amp; Order Builder</span>
+        </h3>
+
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div>
+            <label class="block font-semibold text-cocoa-800 mb-1">Occasion / Theme</label>
+            <select id="cust-occasion" onchange="updateFormState()" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 font-medium focus:outline-none focus:ring-2 focus:ring-gold-500">
+              <option value="Birthday Cake">🎂 Birthday Cake (Kids / Adults)</option>
+              <option value="Anniversary Cake">💍 Anniversary Cake</option>
+              <option value="Wedding Tier Cake">💒 Multi-Tier Wedding Cake</option>
+              <option value="Evening Snacks &amp; Pizza">🍕 Evening Snacks &amp; Party Order</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-cocoa-800 mb-1">Weight / Size</label>
+              <select id="cust-weight" onchange="updateFormState()" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 font-medium focus:outline-none focus:ring-2 focus:ring-gold-500">
+                <option value="500g">500g (₹350 - ₹450)</option>
+                <option value="1 kg" selected>1 kg (₹750 - ₹950)</option>
+                <option value="1.5 kg">1.5 kg (₹1,200+)</option>
+                <option value="2 kg+">2 kg+ Party Tier</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-cocoa-800 mb-1">Diet Preference</label>
+              <select id="cust-diet" onchange="updateFormState()" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 font-medium focus:outline-none focus:ring-2 focus:ring-gold-500">
+                <option value="Eggless (100% Veg)" selected>🌱 Eggless (100% Veg)</option>
+                <option value="Regular (With Egg)">🥚 Regular (With Egg)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-cocoa-800 mb-1">Flavour Choice</label>
+            <select id="cust-flavour" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 font-medium focus:outline-none focus:ring-2 focus:ring-gold-500">
+              <option value="Belgian Chocolate Truffle">🍫 Belgian Chocolate Truffle</option>
+              <option value="Fresh Pineapple Cream">🍍 Fresh Pineapple Cream</option>
+              <option value="Rasmalai Pistachio Fusion">🍮 Rasmalai Pistachio Fusion</option>
+              <option value="Butterscotch Crunch">🧈 Butterscotch Crunch</option>
+              <option value="Red Velvet Cream Cheese">❤️ Red Velvet Cream Cheese</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-cocoa-800 mb-1">Cake Topper / Message</label>
+            <input type="text" id="cust-message" placeholder="e.g. Happy Birthday Aarav!" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 font-medium focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-cocoa-800 mb-1">Delivery / Pickup Date</label>
+              <input type="date" id="cust-date" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            </div>
+            <div>
+              <label class="block font-semibold text-cocoa-800 mb-1">Fulfillment</label>
+              <select id="cust-fulfillment" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-gold-500">
+                <option value="Store Pickup (Main Bazaar)">🏪 Store Pickup (Patel Nagar)</option>
+                <option value="Home Delivery (Kashipur)">🛵 Home Delivery (Kashipur)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-cocoa-800 mb-1">Your Name &amp; Phone</label>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="cust-name" placeholder="Name" class="bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-xs font-medium" />
+              <input type="text" id="cust-phone" placeholder="WhatsApp Number" class="bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-xs font-medium" />
+            </div>
+          </div>
+
+          <button type="button" onclick="sendCustomerInquiry()" class="w-full bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-semibold py-3 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Send Order Inquiry to Bakery WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Live Chat Simulator (6 cols) -->
+      <div class="lg:col-span-6 bg-white rounded-3xl shadow-sm border border-cream-300 flex flex-col h-[560px] overflow-hidden">
+        <!-- Chat Header -->
+        <div class="bg-whatsapp-700 text-white p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold text-base">
+              🍰
+            </div>
+            <div>
+              <div class="font-bold text-sm">Devidass Bakery Assistant</div>
+              <div class="text-[10px] text-emerald-200 flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Online 24/7 (AI + Human support)
+              </div>
+            </div>
+          </div>
+          <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full font-mono">WhatsApp AI</span>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div id="customer-chat-pane" class="flex-1 wa-wallpaper p-4 overflow-y-auto space-y-3 text-xs sm:text-sm">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Quick Prompt Chips -->
+        <div class="bg-cream-50 px-3 py-2 border-t border-cream-200 flex items-center gap-1.5 overflow-x-auto">
+          <button type="button" onclick="sendQuickPrompt('Menu price list')" class="text-[11px] bg-white hover:bg-cream-100 border border-cream-300 px-3 py-1 rounded-full shrink-0">
+            📜 Menu &amp; Prices
+          </button>
+          <button type="button" onclick="sendQuickPrompt('Eggless cake options')" class="text-[11px] bg-white hover:bg-cream-100 border border-cream-300 px-3 py-1 rounded-full shrink-0">
+            🌱 Eggless Cakes
+          </button>
+          <button type="button" onclick="sendQuickPrompt('Home delivery availability')" class="text-[11px] bg-white hover:bg-cream-100 border border-cream-300 px-3 py-1 rounded-full shrink-0">
+            🛵 Delivery in Kashipur?
+          </button>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form onsubmit="handleCustomerChatSubmit(event)" class="p-3 bg-white border-t border-cream-200 flex items-center gap-2">
+          <input type="text" id="customer-chat-input" placeholder="Type your cake query in Hindi or English..." class="flex-1 bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-whatsapp-600" />
+          <button type="submit" class="bg-whatsapp-600 hover:bg-whatsapp-700 text-white w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- View 2: Baker CRM Inbox (Hidden by default) -->
+  <section id="view-admin" class="hidden flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 flex flex-col">
+    <!-- CRM Header Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      <div class="bg-white rounded-2xl p-4 border border-cream-300 shadow-sm">
+        <div class="text-xs text-cocoa-700 font-medium">New WhatsApp Inquiries</div>
+        <div id="stat-new" class="text-2xl font-bold font-serif text-berry-600 mt-0.5">2</div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-cream-300 shadow-sm">
+        <div class="text-xs text-cocoa-700 font-medium">Quotes Sent (Pending UPI)</div>
+        <div id="stat-quotes" class="text-2xl font-bold font-serif text-gold-600 mt-0.5">1</div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-cream-300 shadow-sm">
+        <div class="text-xs text-cocoa-700 font-medium">Confirmed Orders</div>
+        <div id="stat-confirmed" class="text-2xl font-bold font-serif text-emerald-700 mt-0.5">1</div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-cream-300 shadow-sm">
+        <div class="text-xs text-cocoa-700 font-medium">AI Auto-Reply Efficiency</div>
+        <div class="text-2xl font-bold font-serif text-cocoa-900 mt-0.5">94%</div>
+      </div>
+    </div>
+
+    {/* 3-Column CRM Inbox Layout */}
+    <div class="bg-white rounded-3xl shadow-sm border border-cream-300 flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden min-h-[600px]">
+      
+      <!-- COLUMN 1: Inquiry List (4 cols) -->
+      <div class="lg:col-span-4 border-r border-cream-300 flex flex-col">
+        <!-- Filter Tabs -->
+        <div class="p-3 border-b border-cream-200 bg-cream-50 flex items-center justify-between gap-1 overflow-x-auto">
+          <button type="button" onclick="filterInbox('ALL')" id="filter-ALL" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-cocoa-900 text-cream-50 shrink-0 transition">All</button>
+          <button type="button" onclick="filterInbox('New')" id="filter-New" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg hover:bg-cream-200 text-cocoa-800 shrink-0 transition">New</button>
+          <button type="button" onclick="filterInbox('Quoted')" id="filter-Quoted" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg hover:bg-cream-200 text-cocoa-800 shrink-0 transition">Quoted</button>
+          <button type="button" onclick="filterInbox('Confirmed')" id="filter-Confirmed" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg hover:bg-cream-200 text-cocoa-800 shrink-0 transition">Confirmed</button>
+        </div>
+
+        <!-- Inquiry Cards List -->
+        <div id="inbox-list-pane" class="flex-1 overflow-y-auto divide-y divide-cream-200">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- COLUMN 2: Active Chat Thread (5 cols) -->
+      <div class="lg:col-span-5 border-r border-cream-300 flex flex-col bg-cream-50/40">
+        <!-- Chat Header -->
+        <div id="active-chat-header" class="p-3.5 bg-white border-b border-cream-200 flex items-center justify-between">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Thread Messages -->
+        <div id="active-thread-messages" class="flex-1 wa-wallpaper p-4 overflow-y-auto space-y-3 text-xs sm:text-sm">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Quick Replies -->
+        <div class="p-2.5 bg-white border-t border-cream-200 flex items-center gap-1.5 overflow-x-auto">
+          <span class="text-[10px] font-bold uppercase text-cocoa-700 shrink-0 mr-1">Quick Replies:</span>
+          <button type="button" onclick="insertTemplate('design')" class="text-[11px] bg-cream-100 hover:bg-cream-200 border border-cream-300 text-cocoa-900 px-2.5 py-1 rounded-lg shrink-0 transition">
+            🎨 Confirm Design
+          </button>
+          <button type="button" onclick="insertTemplate('advance')" class="text-[11px] bg-cream-100 hover:bg-cream-200 border border-cream-300 text-cocoa-900 px-2.5 py-1 rounded-lg shrink-0 transition">
+            💳 50% Advance UPI
+          </button>
+          <button type="button" onclick="insertTemplate('ready')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg shrink-0 transition">
+            🎂 Order Ready Alert
+          </button>
+        </div>
+
+        <!-- Message Input Box -->
+        <form onsubmit="handleAdminSendMessage(event)" class="p-3 bg-white border-t border-cream-200 flex items-center gap-2">
+          <input type="text" id="admin-chat-input" placeholder="Type WhatsApp message to customer..." class="flex-1 bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-whatsapp-600" />
+          <button type="submit" class="bg-whatsapp-600 hover:bg-whatsapp-700 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5 shrink-0">
+            <span>Send</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- COLUMN 3: Right Order Specs & Quote Generator (3 cols) -->
+      <div id="order-details-pane" class="lg:col-span-3 bg-cream-50/70 p-4 flex flex-col justify-between gap-4 overflow-y-auto">
+        <!-- Populated dynamically -->
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // STATE & SEED DATA (Realistic Kashipur Bakery Inquiries)
+    // =========================================================================
+    let currentView = 'customer';
+    let currentFilter = 'ALL';
+    let selectedInquiryId = 'INQ-104';
+
+    const formState = {
+      occasion: 'Birthday Cake',
+      weight: '1 kg',
+      basePrice: 850,
+      diet: 'Eggless (100% Veg)',
+      attachedPhotoName: ''
+    };
+
+    let inquiries = [
+      {
+        id: 'INQ-104',
+        customerName: 'Rohan Malhotra',
+        phone: '9837045120',
+        channel: 'WhatsApp',
+        status: 'New',
+        unread: true,
+        timestamp: '2 mins ago',
+        occasion: 'Birthday Cake',
+        weight: '1.5 kg',
+        diet: 'Eggless (100% Veg)',
+        flavour: 'Belgian Chocolate Truffle',
+        designStyle: 'Custom Fondant Theme',
+        cakeMessage: 'Happy 5th Birthday Kabir!',
+        deliveryDate: '2026-12-10',
+        fulfillment: 'Home Delivery (Kashipur)',
+        estimatedPrice: 1650,
+        quotedAmount: null,
+        notes: 'Jungle safari theme with lion & giraffe toppers. Delivery at Bazpur Road.',
+        messages: [
+          {
+            sender: 'customer',
+            text: 'Hi Devidass Bakery! Need a 1.5kg Eggless Belgian Truffle jungle theme cake for my son Kabir on 10th Dec. Can you share final price?',
+            time: '08:52 AM'
+          },
+          {
+            sender: 'bot',
+            text: '🤖 Auto-Reply: Namaste Rohan ji! Thank you for contacting Devidass Bakery, Kashipur. Our cake specialist is reviewing your Jungle Theme request and will share the exact quote shortly.',
+            time: '08:52 AM'
+          }
+        ]
+      },
+      {
+        id: 'INQ-103',
+        customerName: 'Ananya Joshi',
+        phone: '9756128904',
+        channel: 'Instagram',
+        status: 'New',
+        unread: true,
+        timestamp: '18 mins ago',
+        occasion: 'Anniversary Cake',
+        weight: '1 kg',
+        diet: 'Eggless (100% Veg)',
+        flavour: 'Rasmalai Pistachio Fusion',
+        designStyle: 'Floral Gold Leaf Drip',
+        cakeMessage: 'Happy 10th Anniversary Mom & Dad',
+        deliveryDate: '2026-12-09',
+        fulfillment: 'Store Pickup (Main Bazaar)',
+        estimatedPrice: 1300,
+        quotedAmount: null,
+        notes: 'Requested eggless rasmalai fusion with edible gold leaf.',
+        messages: [
+          {
+            sender: 'customer',
+            text: 'Hello, do you make 1kg Eggless Rasmalai cake? Want pickup tomorrow evening.',
+            time: '08:36 AM'
+          },
+          {
+            sender: 'bot',
+            text: '🤖 Auto-Reply: Namaste Ananya ji! Yes, our signature Rasmalai Pistachio Fusion cake is freshly baked daily. Price is ₹1,300 for 1kg eggless.',
+            time: '08:36 AM'
+          }
+        ]
+      },
+      {
+        id: 'INQ-102',
+        customerName: 'Vikram Singh',
+        phone: '9412983411',
+        channel: 'WhatsApp',
+        status: 'Quoted',
+        unread: false,
+        timestamp: '1 hour ago',
+        occasion: 'Wedding Tier Cake',
+        weight: '2 kg+',
+        diet: 'Eggless (100% Veg)',
+        flavour: 'Red Velvet Cream Cheese',
+        designStyle: 'Minimalist White & Pearls',
+        cakeMessage: 'Congratulations Vikram & Pooja',
+        deliveryDate: '2026-12-15',
+        fulfillment: 'Home Delivery (Kashipur)',
+        estimatedPrice: 2800,
+        quotedAmount: 2600,
+        notes: 'Quoted ₹2,600 with free delivery included.',
+        messages: [
+          {
+            sender: 'customer',
+            text: 'Need 2 tier engagement cake delivered near Cheema Chowk.',
+            time: '07:45 AM'
+          },
+          {
+            sender: 'agent',
+            text: 'Namaste Vikram ji! We have sent a special tier quote of ₹2,600 including delivery. Please pay 50% advance via UPI to confirm.',
+            time: '08:00 AM'
+          }
+        ]
+      },
+      {
+        id: 'INQ-101',
+        customerName: 'Priya Sharma',
+        phone: '9917619695',
+        channel: 'WhatsApp',
+        status: 'Confirmed',
+        unread: false,
+        timestamp: '3 hours ago',
+        occasion: 'Birthday Cake',
+        weight: '1 kg',
+        diet: 'Eggless (100% Veg)',
+        flavour: 'Fresh Pineapple Cream',
+        designStyle: 'Classic Birthday Sprinkles',
+        cakeMessage: 'Happy Birthday Mom',
+        deliveryDate: '2026-12-08',
+        fulfillment: 'Store Pickup (Main Bazaar)',
+        estimatedPrice: 850,
+        quotedAmount: 850,
+        notes: 'Advance received via UPI. Baking in progress at Patel Nagar kitchen.',
+        messages: [
+          {
+            sender: 'customer',
+            text: 'Payment of ₹425 advance sent via GPay for 1kg Pineapple cake pickup at 5 PM.',
+            time: '06:10 AM'
+          },
+          {
+            sender: 'agent',
+            text: '✅ Advance received! Your 1kg Eggless Pineapple cake is scheduled for 5 PM pickup at Devidass Patel Nagar store.',
+            time: '06:12 AM'
+          }
+        ]
+      }
+    ];
+
+    // Customer simulator chat thread
+    let customerSimulatorMessages = [
+      {
+        sender: 'bot',
+        text: '👋 Namaste! Welcome to <strong>Devidass Confectionery &amp; Bakers</strong> (Patel Nagar, Kashipur). How can we make your celebration sweeter today?',
+        time: 'Just now'
+      }
+    ];
+
+    // =========================================================================
+    // TOAST NOTIFICATIONS
+    // =========================================================================
+    function showToast(title, message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-cocoa-900 text-cream-50 border-gold-500' : 'bg-berry-700 text-white border-berry-500';
+      
+      toast.className = `pointer-events-auto p-4 rounded-2xl shadow-xl border-l-4 ${bg} animate-pop text-xs sm:text-sm flex items-start justify-between gap-3`;
+      toast.innerHTML = `
+        <div>
+          <div class="font-bold font-serif text-sm">${title}</div>
+          <div class="text-cream-200/90 mt-0.5">${message}</div>
+        </div>
+        <button type="button" onclick="this.parentElement.remove()" class="text-cream-300 hover:text-white">&times;</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4500);
+    }
+
+    // =========================================================================
+    // VIEW SWITCHING
+    // =========================================================================
+    function switchView(view) {
+      currentView = view;
+      const custView = document.getElementById('view-customer');
+      const adminView = document.getElementById('view-admin');
+      const btnCust = document.getElementById('btn-view-customer');
+      const btnAdmin = document.getElementById('btn-view-admin');
+
+      if (view === 'customer') {
+        custView.classList.remove('hidden');
+        adminView.classList.add('hidden');
+        btnCust.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-500 text-cocoa-900 shadow transition flex items-center gap-1.5';
+        btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-cream-200 hover:text-white transition flex items-center gap-1.5';
+      } else {
+        custView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-500 text-cocoa-900 shadow transition flex items-center gap-1.5';
+        btnCust.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-cream-200 hover:text-white transition flex items-center gap-1.5';
+        
+        // Clear unread badge on view switch
+        document.getElementById('unread-badge').classList.add('hidden');
+        renderInbox();
+        renderActiveThread();
+        renderOrderSpecsPane();
+        updateCrmStats();
+      }
+    }
+
+    function resetBotDemo() {
+      inquiries = [
+        {
+          id: 'INQ-104',
+          customerName: 'Rohan Malhotra',
+          phone: '9837045120',
+          channel: 'WhatsApp',
+          status: 'New',
+          unread: true,
+          timestamp: '2 mins ago',
+          occasion: 'Birthday Cake',
+          weight: '1.5 kg',
+          diet: 'Eggless (100% Veg)',
+          flavour: 'Belgian Chocolate Truffle',
+          designStyle: 'Custom Fondant Theme',
+          cakeMessage: 'Happy 5th Birthday Kabir!',
+          deliveryDate: '2026-12-10',
+          fulfillment: 'Home Delivery (Kashipur)',
+          estimatedPrice: 1650,
+          quotedAmount: null,
+          notes: 'Jungle safari theme with lion & giraffe toppers. Delivery at Bazpur Road.',
+          messages: [
+            { sender: 'customer', text: 'Hi Devidass Bakery! Need a 1.5kg Eggless Belgian Truffle jungle theme cake for my son Kabir on 10th Dec. Can you share final price?', time: '08:52 AM' },
+            { sender: 'bot', text: '🤖 Auto-Reply: Namaste Rohan ji! Thank you for contacting Devidass Bakery, Kashipur. Our cake specialist is reviewing your Jungle Theme request and will share the exact quote shortly.', time: '08:52 AM' }
+          ]
+        }
+      ];
+      customerSimulatorMessages = [
+        { sender: 'bot', text: '👋 Namaste! Welcome to <strong>Devidass Confectionery &amp; Bakers</strong> (Patel Nagar, Kashipur). How can we make your celebration sweeter today?', time: 'Just now' }
+      ];
+      renderCustomerChat();
+      if (currentView === 'admin') {
+        renderInbox();
+        renderActiveThread();
+        renderOrderSpecsPane();
+        updateCrmStats();
+      }
+      showToast('Demo Reset', 'BakeryBot CRM reset to clean initial state.', 'success');
+    }
+
+    // =========================================================================
+    // CUSTOMER WIDGET LOGIC
+    // =========================================================================
+    function updateFormState() {
+      const occasion = document.getElementById('cust-occasion').value;
+      const weight = document.getElementById('cust-weight').value;
+      const diet = document.getElementById('cust-diet').value;
+
+      formState.occasion = occasion;
+      formState.weight = weight;
+      formState.diet = diet;
+
+      let base = 850;
+      if (weight === '500g') base = 420;
+      if (weight === '1 kg') base = 850;
+      if (weight === '1.5 kg') base = 1350;
+      if (weight === '2 kg+') base = 2200;
+      formState.basePrice = base;
+    }
+
+    function renderCustomerChat() {
+      const pane = document.getElementById('customer-chat-pane');
+      pane.innerHTML = customerSimulatorMessages.map(msg => {
+        const isBot = msg.sender === 'bot';
+        const isUser = msg.sender === 'user';
+        
+        let bubbleClass = isUser 
+          ? 'bg-whatsapp-100 text-cocoa-900 ml-auto rounded-tl-2xl rounded-tr-none rounded-bl-2xl rounded-br-2xl border border-whatsapp-500/30'
+          : isBot 
+            ? 'bg-amber-50 text-cocoa-900 mr-auto rounded-tr-2xl rounded-tl-none rounded-bl-2xl rounded-br-2xl border border-amber-200'
+            : 'bg-white text-cocoa-900 mr-auto rounded-tr-2xl rounded-tl-none rounded-bl-2xl rounded-br-2xl border border-cream-300';
+
+        return `
+          <div class="flex flex-col max-w-[85%] ${isUser ? 'ml-auto items-end' : 'mr-auto items-start'}">
+            <div class="${bubbleClass} p-3 shadow-xs space-y-1">
+              <div class="text-xs sm:text-sm leading-relaxed">${msg.text}</div>
+              <div class="text-[10px] text-cocoa-700/70 text-right mt-1">${msg.time}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      pane.scrollTop = pane.scrollHeight;
+    }
+
+    function sendQuickPrompt(promptText) {
+      document.getElementById('customer-chat-input').value = promptText;
+    }
+
+    function handleCustomerChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('customer-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      customerSimulatorMessages.push({ sender: 'user', text, time: timeStr });
+      input.value = '';
+      renderCustomerChat();
+
+      // Intelligent Bot Response
+      setTimeout(() => {
+        let reply = '🤖 Auto-Reply: Thank you for your inquiry! Our master baker at Patel Nagar, Kashipur will review your message and reply via WhatsApp shortly.';
+        const lower = text.toLowerCase();
+        
+        if (lower.includes('menu') || lower.includes('price') || lower.includes('रेट') || lower.includes('list')) {
+          reply = '📜 <strong>Devidass Bakery Popular Menu &amp; Prices:</strong><br>• Eggless Fresh Cream Cake (500g): ₹350 - ₹450<br>• Signature 1kg Cakes: ₹750 - ₹950<br>• Veg Pizza / Burgers: ₹60 - ₹149<br>• Fresh Cookies &amp; Rusk: ₹90/pack.<br>Use our Cake Builder on the left to configure a custom order!';
+        } else if (lower.includes('eggless') || lower.includes('veg') || lower.includes('शुद्ध शाकाहारी')) {
+          reply = '🌱 Yes! 100% of our cakes, pastries, pizzas, and bakery items are <strong>100% Eggless &amp; Pure Veg</strong>, baked fresh daily in Kashipur.';
+        } else if (lower.includes('delivery') || lower.includes('deliver') || lower.includes('होम डिलीवरी')) {
+          reply = '🛵 Yes, we offer home delivery across Kashipur (Bazpur Road, Civil Lines, Ramnagar Road, Patel Nagar, etc.) for orders above ₹500, plus free store pickup.';
+        }
+
+        customerSimulatorMessages.push({ sender: 'bot', text: reply, time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) });
+        renderCustomerChat();
+      }, 500);
+    }
+
+    function sendCustomerInquiry() {
+      updateFormState();
+      const name = document.getElementById('cust-name').value.trim() || 'Guest Customer';
+      const phone = document.getElementById('cust-phone').value.trim() || '9876543210';
+      const flavour = document.getElementById('cust-flavour').value;
+      const cakeMsg = document.getElementById('cust-message').value.trim() || 'Custom Celebration';
+      const date = document.getElementById('cust-date').value || '2026-12-10';
+      const fulfillment = document.getElementById('cust-fulfillment').value;
+
+      const newId = 'INQ-10' + (inquiries.length + 1);
+      const newInquiry = {
+        id: newId,
+        customerName: name,
+        phone: phone,
+        channel: 'WhatsApp',
+        status: 'New',
+        unread: true,
+        timestamp: 'Just now',
+        occasion: formState.occasion,
+        weight: formState.weight,
+        diet: formState.diet,
+        flavour: flavour,
+        designStyle: 'Custom Builder Order',
+        cakeMessage: cakeMsg,
+        deliveryDate: date,
+        fulfillment: fulfillment,
+        estimatedPrice: formState.basePrice + 200,
+        quotedAmount: null,
+        notes: `Configured via Customer Widget. Flavour: ${flavour}.`,
+        messages: [
+          {
+            sender: 'customer',
+            text: `Hi! I configured a ${formState.weight} ${formState.occasion} (${formState.diet}) with ${flavour} flavour. Message: "${cakeMsg}". Needed by ${date}.`,
+            time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+          },
+          {
+            sender: 'bot',
+            text: '🤖 Auto-Reply: Order inquiry received successfully! Our Kashipur bakery team has logged your specifications into the CRM.',
+            time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+          }
+        ]
+      };
+
+      inquiries.unshift(newInquiry);
+      selectedInquiryId = newId;
+
+      showToast('Order Inquiry Dispatched!', `Sent to Devidass Bakery WhatsApp inbox for ${name}.`, 'success');
+      
+      // Also add to customer simulator thread
+      customerSimulatorMessages.push({
+        sender: 'user',
+        text: `✅ Configured &amp; Sent Order Inquiry for ${formState.weight} ${flavour} cake!`,
+        time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+      });
+      renderCustomerChat();
+
+      // Switch to admin to showcase live sync!
+      setTimeout(() => {
+        switchView('admin');
+      }, 900);
+    }
+
+    // =========================================================================
+    // BAKER CRM INBOX LOGIC
+    // =========================================================================
+    function filterInbox(status) {
+      currentFilter = status;
+      ['ALL', 'New', 'Quoted', 'Confirmed'].forEach(st => {
+        const btn = document.getElementById(`filter-${st}`);
+        if (!btn) return;
+        if (st === status) {
+          btn.className = 'text-[11px] font-bold px-2.5 py-1 rounded-lg bg-cocoa-900 text-cream-50 shrink-0 transition';
+        } else {
+          btn.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-lg hover:bg-cream-200 text-cocoa-800 shrink-0 transition';
+        }
+      });
+      renderInbox();
+    }
+
+    function renderInbox() {
+      const pane = document.getElementById('inbox-list-pane');
+      const filtered = inquiries.filter(item => {
+        if (currentFilter === 'ALL') return true;
+        return item.status === currentFilter;
+      });
+
+      if (filtered.length === 0) {
+        pane.innerHTML = `<div class="p-8 text-center text-xs text-cocoa-700">No inquiries found in this view.</div>`;
+        return;
+      }
+
+      pane.innerHTML = filtered.map(item => {
+        const isSelected = item.id === selectedInquiryId;
+        const statusBg = item.status === 'New' ? 'bg-berry-100 text-berry-800' : item.status === 'Quoted' ? 'bg-gold-100 text-gold-700' : 'bg-emerald-100 text-emerald-800';
+
+        return `
+          <div onclick="selectInquiry('${item.id}')" class="p-3.5 cursor-pointer transition hover:bg-cream-50 flex items-start justify-between gap-2 ${isSelected ? 'bg-cream-200/70 border-l-4 border-berry-600' : ''}">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-xs text-cocoa-900 truncate">${item.customerName}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded font-semibold ${statusBg}">${item.status}</span>
+              </div>
+              <div class="text-[11px] text-cocoa-700 truncate">${item.occasion} (${item.weight}) • ${item.flavour}</div>
+              <div class="text-[10px] text-cocoa-700/70 flex items-center gap-2">
+                <span><i class="fa-brands fa-whatsapp text-whatsapp-600"></i> ${item.phone}</span>
+                <span>• ${item.timestamp}</span>
+              </div>
+            </div>
+            ${item.unread ? '<span class="w-2.5 h-2.5 rounded-full bg-berry-600 shrink-0 mt-1"></span>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectInquiry(id) {
+      selectedInquiryId = id;
+      const found = inquiries.find(x => x.id === id);
+      if (found) found.unread = false;
+      renderInbox();
+      renderActiveThread();
+      renderOrderSpecsPane();
+      updateCrmStats();
+    }
+
+    function renderActiveThread() {
+      const headerPane = document.getElementById('active-chat-header');
+      const messagesPane = document.getElementById('active-thread-messages');
+      const cur = inquiries.find(x => x.id === selectedInquiryId);
+
+      if (!cur) {
+        headerPane.innerHTML = `<div class="text-xs text-cocoa-700">Select an inquiry from the left.</div>`;
+        messagesPane.innerHTML = '';
+        return;
+      }
+
+      headerPane.innerHTML = `
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-whatsapp-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
+            ${cur.customerName.charAt(0)}
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-xs sm:text-sm text-cocoa-900 truncate">${cur.customerName} <span class="text-[10px] font-normal text-cocoa-700">(${cur.id})</span></div>
+            <div class="text-[10px] text-whatsapp-600 font-medium">WhatsApp • ${cur.phone}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <select onchange="updateInquiryStatus('${cur.id}', this.value)" class="text-xs font-semibold bg-cream-100 border border-cream-300 rounded-lg px-2.5 py-1.5 focus:outline-none">
+            <option value="New" ${cur.status === 'New' ? 'selected' : ''}>Status: New</option>
+            <option value="Quoted" ${cur.status === 'Quoted' ? 'selected' : ''}>Status: Quoted</option>
+            <option value="Confirmed" ${cur.status === 'Confirmed' ? 'selected' : ''}>Status: Confirmed</option>
+          </select>
+        </div>
+      `;
+
+      messagesPane.innerHTML = cur.messages.map(m => {
+        const isAgent = m.sender === 'agent';
+        const isBot = m.sender === 'bot';
+        
+        let bubble = isAgent 
+          ? 'bg-whatsapp-100 text-cocoa-900 ml-auto rounded-tl-2xl rounded-tr-none rounded-bl-2xl rounded-br-2xl border border-whatsapp-500/30'
+          : isBot 
+            ? 'bg-amber-50 text-cocoa-900 mr-auto rounded-tr-2xl rounded-tl-none rounded-bl-2xl rounded-br-2xl border border-amber-200'
+            : 'bg-white text-cocoa-900 mr-auto rounded-tr-2xl rounded-tl-none rounded-bl-2xl rounded-br-2xl border border-cream-300';
+
+        return `
+          <div class="flex flex-col max-w-[85%] ${isAgent ? 'ml-auto items-end' : 'mr-auto items-start'}">
+            <div class="${bubble} p-3 shadow-xs space-y-1">
+              <div class="text-xs sm:text-sm leading-relaxed">${m.text}</div>
+              <div class="text-[10px] text-cocoa-700/70 text-right mt-1">${m.time}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      messagesPane.scrollTop = messagesPane.scrollHeight;
+    }
+
+    function updateInquiryStatus(id, newStatus) {
+      const cur = inquiries.find(x => x.id === id);
+      if (cur) {
+        cur.status = newStatus;
+        renderInbox();
+        renderOrderSpecsPane();
+        updateCrmStats();
+        showToast('Status Updated', `Inquiry ${id} marked as ${newStatus}.`, 'success');
+      }
+    }
+
+    function insertTemplate(type) {
+      const input = document.getElementById('admin-chat-input');
+      const cur = inquiries.find(x => x.id === selectedInquiryId);
+      if (!cur) return;
+
+      if (type === 'design') {
+        input.value = `Namaste ${cur.customerName}! Here is the reference design preview for your ${cur.occasion}. Please check and let us know if any adjustments are needed.`;
+      } else if (type === 'advance') {
+        const amt = cur.quotedAmount || cur.estimatedPrice;
+        const adv = Math.round(amt / 2);
+        input.value = `Namaste ${cur.customerName} ji! Total quote is ₹${amt}. Please pay 50% advance (₹${adv}) via GPay/PhonePe on 9917619695 to confirm your order booking.`;
+      } else if (type === 'ready') {
+        input.value = `🎂 Great news ${cur.customerName}! Your fresh ${cur.occasion} (${cur.flavour}) is packed and ready for ${cur.fulfillment}. See you at Devidass Bakery!`;
+      }
+    }
+
+    function handleAdminSendMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('admin-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const cur = inquiries.find(x => x.id === selectedInquiryId);
+      if (!cur) return;
+
+      const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      cur.messages.push({ sender: 'agent', text, time: timeStr });
+      input.value = '';
+      renderActiveThread();
+      showToast('WhatsApp Sent', `Message dispatched to ${cur.customerName}.`, 'success');
+    }
+
+    // =========================================================================
+    // RIGHT COLUMN: ORDER SPECS & QUOTE GENERATOR
+    // =========================================================================
+    function renderOrderSpecsPane() {
+      const pane = document.getElementById('order-details-pane');
+      const cur = inquiries.find(x => x.id === selectedInquiryId);
+
+      if (!cur) {
+        pane.innerHTML = `<div class="text-xs text-cocoa-700">No order selected.</div>`;
+        return;
+      }
+
+      const activeQuote = cur.quotedAmount || cur.estimatedPrice;
+
+      pane.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-cream-300 pb-3">
+            <h4 class="font-serif font-bold text-sm text-cocoa-900">Cake Order Specs</h4>
+            <span class="text-[10px] font-mono bg-cream-200 text-cocoa-800 px-2 py-0.5 rounded">${cur.id}</span>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between py-1 border-b border-cream-200">
+              <span class="text-cocoa-700 font-medium">Customer:</span>
+              <span class="font-bold text-cocoa-900">${cur.customerName}</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-cream-200">
+              <span class="text-cocoa-700 font-medium">Occasion:</span>
+              <span class="font-bold text-cocoa-900">${cur.occasion}</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-cream-200">
+              <span class="text-cocoa-700 font-medium">Weight &amp; Diet:</span>
+              <span class="font-bold text-cocoa-900">${cur.weight} • ${cur.diet}</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-cream-200">
+              <span class="text-cocoa-700 font-medium">Flavour:</span>
+              <span class="font-bold text-cocoa-900">${cur.flavour}</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-cream-200">
+              <span class="text-cocoa-700 font-medium">Cake Message:</span>
+              <span class="font-bold text-berry-600">"${cur.cakeMessage}"</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-cream-200">
+              <span class="text-cocoa-700 font-medium">Delivery Date:</span>
+              <span class="font-bold text-cocoa-900">${cur.deliveryDate}</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-cream-200">
+              <span class="text-cocoa-700 font-medium">Fulfillment:</span>
+              <span class="font-bold text-cocoa-900">${cur.fulfillment}</span>
+            </div>
+          </div>
+
+          <div class="bg-white p-3 rounded-2xl border border-cream-300 space-y-2.5">
+            <label class="block font-semibold text-xs text-cocoa-800">Quick Quote &amp; UPI Link Generator</label>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-cocoa-700">₹</span>
+              <input type="number" id="quote-amount-input" value="${activeQuote}" class="flex-1 bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-xs font-bold text-cocoa-900 focus:outline-none" />
+              <button type="button" onclick="sendQuoteMessage('${cur.id}')" class="bg-gold-500 hover:bg-gold-600 text-cocoa-900 px-3 py-2 rounded-xl text-xs font-bold shadow-xs transition">
+                Send Quote
+              </button>
+            </div>
+            <p class="text-[10px] text-cocoa-700/80">Sends price + 50% UPI advance payment link directly into WhatsApp thread.</p>
+          </div>
+
+          <div class="space-y-1">
+            <label class="block font-semibold text-xs text-cocoa-800">Baker Notes</label>
+            <textarea rows="2" class="w-full bg-white border border-cream-300 rounded-xl p-2.5 text-xs text-cocoa-900 focus:outline-none" placeholder="Kitchen notes...">${cur.notes}</textarea>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="button" onclick="confirmOrder('${cur.id}')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-xs shadow-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>Confirm Order &amp; Bake</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function sendQuoteMessage(id) {
+      const cur = inquiries.find(x => x.id === id);
+      const input = document.getElementById('quote-amount-input');
+      const val = parseInt(input.value, 10) || 850;
+      if (!cur) return;
+
+      cur.quotedAmount = val;
+      cur.status = 'Quoted';
+
+      const adv = Math.round(val / 2);
+      const quoteText = `🍰 *Devidass Bakery Official Quote*\n• Occasion: ${cur.occasion} (${cur.weight})\n• Flavour: ${cur.flavour}\n• Total Price: *₹${val}*\n• 50% Advance UPI: *₹${adv}*\n\nPay via GPay/PhonePe on UPI ID: \`9917619695@paytm\` to confirm your baking slot!`;
+
+      const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      cur.messages.push({ sender: 'agent', text: quoteText, time: timeStr });
+      
+      renderInbox();
+      renderActiveThread();
+      renderOrderSpecsPane();
+      updateCrmStats();
+      showToast('Quote Dispatched', `Sent quote of ₹${val} to ${cur.customerName}.`, 'success');
+    }
+
+    function confirmOrder(id) {
+      const cur = inquiries.find(x => x.id === id);
+      if (!cur) return;
+      cur.status = 'Confirmed';
+      renderInbox();
+      renderActiveThread();
+      renderOrderSpecsPane();
+      updateCrmStats();
+      showToast('Order Confirmed!', `Order #${cur.id} moved to kitchen production queue.`, 'success');
+    }
+
+    function updateCrmStats() {
+      const newCount = inquiries.filter(x => x.status === 'New').length;
+      const quotedCount = inquiries.filter(x => x.status === 'Quoted').length;
+      const confirmedCount = inquiries.filter(x => x.status === 'Confirmed').length;
+
+      document.getElementById('stat-new').innerText = newCount;
+      document.getElementById('stat-quotes').innerText = quotedCount;
+      document.getElementById('stat-confirmed').innerText = confirmedCount;
+    }
+
+    // Initialize
+    updateFormState();
+    renderCustomerChat();
+  </script>
+</body>
+</html>

@@ -760,6 +760,31 @@ export function getPortfolioProjects(lang: Language): PortfolioProject[] {
         recommendedServiceId: 'automation-workflows',
         demoUrl: '/demos/bakeflow-saas-demo.html',
       },
+      {
+        id: 'bakerybot-saas-demo',
+        category: 'Automation & ChatBot',
+        client: 'Devidass Confectionery & Bakers (AI ChatBot & CRM)',
+        industry: 'WhatsApp AI Agent & Baker Inbox',
+        title: 'BakeryBot SaaS Suite — WhatsApp AI Chatbot & Baker CRM Inbox',
+        metricValue: '24/7 AI Lead',
+        metricLabel: 'WhatsApp + AI Suite',
+        timeframe: 'AI Bot + CRM',
+        image: AGENCY_ASSETS.portfolioEcommerce,
+        imageAlt: 'BakeryBot SaaS WhatsApp AI Chatbot and Baker CRM Inbox preview for Devidass Bakery',
+        summary:
+          'दुकानदारों के लिए 24/7 WhatsApp AI चैटबॉट और Baker CRM इनबॉक्स—जो ग्राहकों के केक आर्डर और पूछताछ का अपने आप जवाब देकर बेकर को तुरंत अलर्ट करता है।',
+          challenge:
+          'रात-बिरात या पीक आवर्स में आने वाले केक ऑर्डर्स और प्राइस इन्क्वायरी छूट जाती थीं क्योंकि बेकर काउंटर पर व्यस्त रहते थे।',
+          solution:
+          'BakeryBot SaaS सुइट में कस्टमर चैट विजेट (कस्टम केक कॉन्फ़िगरेटर) और बेकर CRM इनबॉक्स जोड़ा गया, जो हिंदी व अंग्रेजी में तुरंत ऑटो-रिप्लाई भेजता है।',
+        deliverables: [
+          'कस्टम केक कॉन्फ़िगरेटर और WhatsApp AI चैटबॉट सिमुलेटर',
+          '3-कॉलम बेकर CRM इनबॉक्स (New, Quoted, Confirmed)',
+          '1-क्लिक UPI कोटेशन और प्री-फिल्ड WhatsApp रिप्लाई टेम्पलेट्स',
+        ],
+        recommendedServiceId: 'personal-chatbot-messaging',
+        demoUrl: '/demos/bakerybot-saas-demo.html',
+      },
     ];
   }
 
@@ -938,6 +963,31 @@ export function getPortfolioProjects(lang: Language): PortfolioProject[] {
       ],
       recommendedServiceId: 'automation-workflows',
       demoUrl: '/demos/bakeflow-saas-demo.html',
+    },
+    {
+      id: 'bakerybot-saas-demo',
+      category: 'Automation & ChatBot',
+      client: 'Devidass Confectionery & Bakers (AI ChatBot & CRM)',
+      industry: 'WhatsApp AI Agent & Baker Inbox',
+      title: 'BakeryBot SaaS Suite — WhatsApp AI Chatbot & Baker CRM Inbox',
+      metricValue: '24/7 AI Lead',
+      metricLabel: 'WhatsApp + AI Suite',
+      timeframe: 'AI Bot + CRM',
+      image: AGENCY_ASSETS.portfolioEcommerce,
+      imageAlt: 'BakeryBot SaaS WhatsApp AI Chatbot and Baker CRM Inbox preview for Devidass Bakery',
+      summary:
+        'An interactive WhatsApp AI chat assistant and Baker CRM inbox that handles customer cake sizing inquiries 24/7 in Hindi & English.',
+      challenge:
+        'Bakery staff miss high-value custom cake inquiries arriving late at night or during peak store rush hours.',
+      solution:
+        'Built BakeryBot SaaS with a customer-facing cake builder widget and a dual-view Baker CRM inbox featuring quick quote generators and WhatsApp reply chips.',
+      deliverables: [
+        'Customer Cake Configurator & WhatsApp AI Chat Simulator',
+        '3-Column Baker CRM Inbox with status filtering & unread counters',
+        '1-Click Quick Quote Generator & UPI Advance Payment Links',
+      ],
+      recommendedServiceId: 'personal-chatbot-messaging',
+      demoUrl: '/demos/bakerybot-saas-demo.html',
     },
   ];
 }
