@@ -77,13 +77,13 @@ export interface ClinicTenant {
 
 export const MOCK_CLINIC: ClinicTenant = {
   id: 'shivay-med-kashipur',
-  name: 'Shivay Medical AI & Multispecialty Clinic',
-  taglineEn: 'Advanced AI-Powered Healthcare & Receptionist Support',
-  taglineHi: 'उन्नत AI-संचालित स्वास्थ्य सेवा और रिसेप्शनिस्ट सहायता',
+  name: 'Shivay Medical & Multispecialty Clinic',
+  taglineEn: 'Advanced Smart Healthcare & Receptionist Support',
+  taglineHi: 'उन्नत स्मार्ट स्वास्थ्य सेवा और रिसेप्शनिस्ट सहायता',
   addressEn: 'Civil Lines, Near Main Chowk, Kashipur, Uttarakhand 244713',
   addressHi: 'सिविल लाइन्स, मुख्य चौक के पास, काशीपुर, उत्तराखंड 244713',
   phone: '+91 73024 51931',
-  email: 'care@shivaymedical.ai',
+  email: 'care@shivaymedical.com',
   emergencyPhone: '108 / +91 92596 38078',
   visitingHoursEn: 'Mon - Sat: 8:00 AM - 9:00 PM, Sun: 9:00 AM - 2:00 PM',
   visitingHoursHi: 'सोम - शनि: सुबह 8:00 - रात्रि 9:00, रवि: सुबह 9:00 - दोपहर 2:00',

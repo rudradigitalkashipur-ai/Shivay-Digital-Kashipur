@@ -237,7 +237,7 @@ export function PortfolioPage({ onOpenAddDemo }: PortfolioPageProps) {
                 </div>
 
                 <div className="mt-8 pt-5 border-t border-neutral-200 dark:border-[#2E2E2E] flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="button"
                       onClick={() => navigateTo({ page: 'project', projectId: project.id })}
@@ -247,16 +247,62 @@ export function PortfolioPage({ onOpenAddDemo }: PortfolioPageProps) {
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
 
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A0A0A] dark:text-[#F5F5F5] hover:text-accent-ink underline underline-offset-4 whitespace-nowrap"
+                    {project.id === 'shivay-clinic-ai' && (
+                      <button
+                        type="button"
+                        onClick={() => navigateTo({ page: 'medical' })}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#0D47A1] px-3 py-1.5 rounded-control hover:bg-blue-900 transition-colors whitespace-nowrap cursor-pointer"
                       >
-                        {language === 'hi' ? 'लाइव डेमो देखें' : 'Open Live Demo'}
+                        {language === 'hi' ? 'शिवय क्लिनिक AI ऐप खोलें' : 'Launch Clinic AI App'}
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
+                      </button>
+                    )}
+                    {project.id === 'shivay-gym-ai' && (
+                      <button
+                        type="button"
+                        onClick={() => navigateTo({ page: 'gym' })}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#FF6D00] px-3 py-1.5 rounded-control hover:bg-orange-600 transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        {language === 'hi' ? 'शिवय जिम AI ऐप खोलें' : 'Launch Gym AI App'}
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                    {project.id === 'devidass-bakery-saas' && (
+                      <button
+                        type="button"
+                        onClick={() => navigateTo({ page: 'bakery' })}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#128c7e] px-3 py-1.5 rounded-control hover:bg-[#0d7266] transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        {language === 'hi' ? 'बेकरी SaaS ऐप खोलें' : 'Launch Bakery SaaS App'}
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+
+                    {project.demoUrl && (
+                      project.demoUrl.startsWith('#/') ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (project.demoUrl === '#/medical') navigateTo({ page: 'medical' });
+                            else if (project.demoUrl === '#/gym') navigateTo({ page: 'gym' });
+                            else if (project.demoUrl === '#/bakery') navigateTo({ page: 'bakery' });
+                          }}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-accent px-3.5 py-1.5 rounded-control hover:bg-accent-hover transition-colors whitespace-nowrap cursor-pointer shadow"
+                        >
+                          {language === 'hi' ? 'लाइव डेमो / ऐप खोलें' : 'Open Live Demo'}
+                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      ) : (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A0A0A] dark:text-[#F5F5F5] hover:text-accent-ink underline underline-offset-4 whitespace-nowrap"
+                        >
+                          {language === 'hi' ? 'लाइव डेमो देखें' : 'Open Live Demo'}
+                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      )
                     )}
                   </div>
 

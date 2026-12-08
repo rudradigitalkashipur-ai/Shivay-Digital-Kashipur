@@ -14,11 +14,10 @@ export function GalleryPage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const categoryTabs: { id: GalleryCategory; label: string }[] = [
-    { id: 'All', label: language === 'hi' ? 'सभी इमेजेस (10)' : 'All Media (10)' },
+    { id: 'All', label: language === 'hi' ? 'सभी इमेजेस (6)' : 'All Media (6)' },
     { id: 'Brand & Emblem', label: language === 'hi' ? 'ब्रांड लोगो' : 'Brand & Emblem' },
     { id: 'Studio & Team', label: language === 'hi' ? 'स्टूडियो और टीम' : 'Studio & Team' },
     { id: 'Web & Production', label: language === 'hi' ? 'वेब व प्रोडक्शन' : 'Web & Production' },
-    { id: 'Agency Blueprints', label: language === 'hi' ? 'एजेंसी ब्लूप्रिंट्स' : 'Agency Blueprints' },
   ];
 
   const visibleItems =

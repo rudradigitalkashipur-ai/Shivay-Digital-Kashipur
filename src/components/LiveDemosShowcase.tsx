@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { AGENCY_CONTACT, buildWhatsAppUrl } from '../data/agencyData';
 import { usePreferences } from '../context/PreferencesContext';
+import { navigateTo } from '../types/routes';
 
 type DemoCategory = 'all' | 'website' | 'chatbot' | 'maps' | 'saas';
 type DemoModalType = 'website' | 'chatbot' | 'maps' | 'saas' | 'bakeflow' | 'contact' | null;
@@ -1036,6 +1037,18 @@ export function LiveDemosShowcase() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigateTo({ page: 'bakery' })}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-control bg-[#128c7e] hover:bg-[#0d7266] text-white text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                  <span>
+                    {language === 'hi'
+                      ? 'Devidass Bakery SaaS ऐप खोलें'
+                      : 'Open Devidass Bakery SaaS App'}
+                  </span>
+                </button>
                 <button
                   type="button"
                   onClick={() => setActiveModal('bakeflow')}

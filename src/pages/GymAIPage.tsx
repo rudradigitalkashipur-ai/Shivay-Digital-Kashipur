@@ -145,8 +145,8 @@ export function GymAIPage() {
       sender: 'ai',
       text:
         language === 'hi'
-          ? 'नमस्ते! 💪 मैं Shivay Gym AI हूँ। आप मुझसे हमारी मेंबरशिप फीस, जिम टाइमिंग, पर्सनल ट्रेनिंग, या वर्कआउट व डाइट प्लान के बारे में पूछ सकते हैं।'
-          : 'Namaste! 💪 I am Shivay Gym AI. Ask me about membership prices, gym timings, personal training, or workout & diet tips.',
+          ? 'नमस्ते! 💪 मैं राहुल हूँ (शिवय फिटनेस कोच व एडवाइज़र)। आपके फिटनेस गोल्स, मेंबरशिप प्लान और डाइट रूटीन में व्यक्तिगत मार्गदर्शन के लिए मुझसे बेझिझक बात करें।'
+          : 'Namaste! 💪 I am Rahul (Fitness Advisor & Coach). Feel free to ask me about our membership plans, workout routines, or nutrition guidance.',
       time: 'Just now',
     },
   ]);

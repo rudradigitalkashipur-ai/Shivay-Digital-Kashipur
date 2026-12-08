@@ -56,8 +56,8 @@ export function MedicalAIPage() {
       sender: 'ai',
       text:
         language === 'hi'
-          ? 'नमस्ते! 🙏 मैं Shivay Medical AI रिसेप्शनिस्ट हूँ। आप मुझसे हमारे डॉक्टर्स, विभागों, समय, लैब टेस्ट, दवाइयों की उपलब्धता या अपॉइंटमेंट के बारे में पूछ सकते हैं।'
-          : 'Namaste! 🙏 I am Shivay Medical AI Receptionist. You can ask me about our doctors, clinic departments, visiting hours, lab tests, pharmacy stock, or book an appointment.',
+          ? 'नमस्ते! 🙏 मैं प्रिया हूँ (क्लीनिक केयर कोऑर्डिनेटर)। मैं आपके स्वास्थ्य और अपॉइंटमेंट में व्यक्तिगत रूप से सहायता करने के लिए यहाँ हूँ। आज मैं आपकी किस प्रकार मदद कर सकती हूँ?'
+          : 'Namaste! 🙏 I am Priya (Clinic Care Coordinator). I am here to personally assist you with your health inquiries and appointment scheduling. How may I help you today?',
       time: 'Just now',
     },
   ]);

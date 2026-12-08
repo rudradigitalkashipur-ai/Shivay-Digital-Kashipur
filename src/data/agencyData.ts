@@ -805,6 +805,7 @@ export function getPortfolioProjects(lang: Language): PortfolioProject[] {
           'मल्टी-क्लीनिक SaaS और AI नॉलेज बेस एडिटर',
         ],
         recommendedServiceId: 'personal-chatbot-messaging',
+        demoUrl: '#/medical',
       },
       {
         id: 'shivay-gym-ai',
@@ -826,6 +827,7 @@ export function getPortfolioProjects(lang: Language): PortfolioProject[] {
           'WhatsApp क्लिक-टू-चैट और एडमिन डैशबोर्ड',
         ],
         recommendedServiceId: 'automation-workflows',
+        demoUrl: '#/gym',
       },
       {
         id: 'devidass-bakery-saas',
@@ -847,6 +849,7 @@ export function getPortfolioProjects(lang: Language): PortfolioProject[] {
           'Automated Birthday & Festival Reminder Engine',
         ],
         recommendedServiceId: 'whatsapp-business-setup',
+        demoUrl: '#/bakery',
       },
     ];
   }
@@ -1072,6 +1075,7 @@ export function getPortfolioProjects(lang: Language): PortfolioProject[] {
         'Multi-Clinic SaaS & AI Knowledge Base Editor',
       ],
       recommendedServiceId: 'personal-chatbot-messaging',
+      demoUrl: '#/medical',
     },
     {
       id: 'shivay-gym-ai',
@@ -1093,6 +1097,7 @@ export function getPortfolioProjects(lang: Language): PortfolioProject[] {
         'WhatsApp Click-to-Chat & Admin Dashboard',
       ],
       recommendedServiceId: 'automation-workflows',
+      demoUrl: '#/gym',
     },
     {
       id: 'devidass-bakery-saas',
@@ -1114,6 +1119,7 @@ export function getPortfolioProjects(lang: Language): PortfolioProject[] {
         'Automated Birthday & Festival Reminder Engine',
       ],
       recommendedServiceId: 'whatsapp-business-setup',
+      demoUrl: '#/bakery',
     },
   ];
 }
@@ -1193,54 +1199,6 @@ export function getGalleryItems(lang: Language): GalleryItem[] {
         linkedPage: { page: 'project', projectId: 'studio-video-reels' },
         linkedLabel: 'केस स्टडी देखें',
       },
-      {
-        id: 'blueprint-note-1',
-        title: 'एजेंसी ब्लूप्रिंट नोट 01: पेजेस, सोशल मीडिया और कंटेंट',
-        category: 'Agency Blueprints',
-        location: 'फाउंडर्स प्लानिंग नोट्स',
-        caption:
-          'Daily Solutions Agency / Shivay Digital Marketing Agency के 7 मुख्य पेजेस, सोशल मीडिया व कंटेंट क्रिएशन सेवाओं की मूल हस्तलिखित रूपरेखा।',
-        src: AGENCY_ASSETS.blueprintPage1,
-        alt: 'Shivay डिजिटल एजेंसी के पेजेस, सोशल मीडिया मैनेजमेंट और कंटेंट क्रिएशन के हस्तलिखित नोट्स',
-        linkedPage: { page: 'services', serviceId: 'content-creation' },
-        linkedLabel: 'कंटेंट सेवाएं देखें',
-      },
-      {
-        id: 'blueprint-note-2',
-        title: 'एजेंसी ब्लूप्रिंट नोट 02: WhatsApp, GBP, वेब एजेंसी व ऑटोमेशन',
-        category: 'Agency Blueprints',
-        location: 'फाउंडर्स प्लानिंग नोट्स',
-        caption:
-          'WhatsApp Business सेटअप, Google बिज़नेस अकाउंट, वेब एजेंसी सेवाओं (AI लीड कैप्चर, पावर्ड सर्च, सेल्फ-केयर ऐप्स) और ऑटोमेशन का विस्तृत खाका।',
-        src: AGENCY_ASSETS.blueprintPage2,
-        alt: 'WhatsApp, Google बिज़नेस, वेब एजेंसी और ऑटोमेशन सेवाओं के हस्तलिखित नोट्स',
-        linkedPage: { page: 'services', serviceId: 'web-agency-services' },
-        linkedLabel: 'वेब एजेंसी सेवाएं देखें',
-      },
-      {
-        id: 'blueprint-note-3',
-        title: 'एजेंसी ब्लूप्रिंट नोट 03: पर्सनल ChatBot व मोबाइल-फ्रेंडली लक्ष्य',
-        category: 'Agency Blueprints',
-        location: 'फाउंडर्स प्लानिंग नोट्स',
-        caption:
-          'Daily Enquiry, FAQ और Agent ChatBot सेवाओं तथा पोर्टफोलियो को मोबाइल-अनुकूल व लीड-जनरेशन केंद्रित बनाने की योजना।',
-        src: AGENCY_ASSETS.blueprintPage3,
-        alt: 'पर्सनल चैटबॉट, पोर्टफोलियो और मोबाइल-फ्रेंडली डिज़ाइन के हस्तलिखित नोट्स',
-        linkedPage: { page: 'services', serviceId: 'personal-chatbot-messaging' },
-        linkedLabel: 'ChatBot सेवाएं देखें',
-      },
-      {
-        id: 'blueprint-note-4',
-        title: 'एजेंसी ब्लूप्रिंट नोट 04: नॉलेज बेस, हिंदी/इंग्लिश व फ्री ऑडिट',
-        category: 'Agency Blueprints',
-        location: 'फाउंडर्स प्लानिंग नोट्स',
-        caption:
-          'इंटरलिंक्ड नॉलेज बेस आर्किटेक्चर, मल्टी-लैंग्वेज (हिंदी/अंग्रेजी/ऑटो-डिटेक्ट), डार्क थीम और होम पेज पर फ्री ऑडिट व WhatsApp बटन की रूपरेखा।',
-        src: AGENCY_ASSETS.blueprintPage4,
-        alt: 'नॉलेज बेस फॉर्मेट, भाषा स्विच, डार्क थीम और फ्री ऑडिट बटन के हस्तलिखित नोट्स',
-        linkedPage: { page: 'services', serviceId: 'automation-workflows' },
-        linkedLabel: 'ऑटोमेशन देखें',
-      },
     ];
   }
 
@@ -1317,56 +1275,8 @@ export function getGalleryItems(lang: Language): GalleryItem[] {
       linkedPage: { page: 'project', projectId: 'studio-video-reels' },
       linkedLabel: 'View Case Study',
     },
-    {
-      id: 'blueprint-note-1',
-      title: 'Agency Blueprint 01: Core Pages, Social Media & Content Scope',
-      category: 'Agency Blueprints',
-      location: 'Founder Architecture Notes',
-      caption:
-        'Original specification mapping the 7 core pages alongside complete Social Media Management and Content Creation deliverables.',
-      src: AGENCY_ASSETS.blueprintPage1,
-      alt: 'Handwritten blueprint detailing Shivay Digital Marketing Agency core pages, Social Media Management, and Content Creation deliverables',
-      linkedPage: { page: 'services', serviceId: 'content-creation' },
-      linkedLabel: 'Inspect Content Scope',
-    },
-    {
-      id: 'blueprint-note-2',
-      title: 'Agency Blueprint 02: WhatsApp, GBP, Web Agency & Automation',
-      category: 'Agency Blueprints',
-      location: 'Founder Architecture Notes',
-      caption:
-        'Service architecture covering WhatsApp Business, Google Business Account, Web Agency Services, AI Lead Capture, and Business Workflows.',
-      src: AGENCY_ASSETS.blueprintPage2,
-      alt: 'Handwritten specification covering WhatsApp Business Setup, Google Business Account, Web Agency Services, and Automation workflows',
-      linkedPage: { page: 'services', serviceId: 'web-agency-services' },
-      linkedLabel: 'Inspect Web Scope',
-    },
-    {
-      id: 'blueprint-note-3',
-      title: 'Agency Blueprint 03: Personal ChatBot & Mobile-First Conversion',
-      category: 'Agency Blueprints',
-      location: 'Founder Architecture Notes',
-      caption:
-        'Specifications for Daily Enquiry, FAQ, and Agent ChatBots paired with mobile-friendly portfolio storytelling to maximize client leads.',
-      src: AGENCY_ASSETS.blueprintPage3,
-      alt: 'Handwritten specification detailing Personal ChatBots, lead-oriented portfolio goals, and mobile-friendly agency format',
-      linkedPage: { page: 'services', serviceId: 'personal-chatbot-messaging' },
-      linkedLabel: 'Inspect ChatBot Scope',
-    },
-    {
-      id: 'blueprint-note-4',
-      title: 'Agency Blueprint 04: Knowledge Base, Multi-Language & Free Audit',
-      category: 'Agency Blueprints',
-      location: 'Founder Architecture Notes',
-      caption:
-        'Platform architecture blueprint covering page interlinking, auto-detect English/Hindi, Dark theme toggle, Free Audit modal, and WhatsApp CTAs.',
-      src: AGENCY_ASSETS.blueprintPage4,
-      alt: 'Handwritten platform blueprint covering Knowledge Base format, English/Hindi auto-detection, Dark theme, Free Audit, and WhatsApp CTA',
-      linkedPage: { page: 'services', serviceId: 'automation-workflows' },
-      linkedLabel: 'Inspect Automation',
-    },
-  ];
-}
+    ];
+  }
 
 export function getTestimonials(lang: Language): ClientTestimonial[] {
   if (lang === 'hi') {
