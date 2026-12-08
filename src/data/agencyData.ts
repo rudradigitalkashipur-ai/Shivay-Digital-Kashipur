@@ -45,6 +45,9 @@ export interface PortfolioProject {
   solution: string;
   deliverables: string[];
   recommendedServiceId: string;
+  demoUrl?: string;
+  demoHtml?: string;
+  isCustomDemo?: boolean;
 }
 
 export type GalleryCategory =
@@ -707,6 +710,56 @@ export function getPortfolioProjects(lang: Language): PortfolioProject[] {
         ],
         recommendedServiceId: 'personal-chatbot-messaging',
       },
+      {
+        id: 'shivay-digital-widget-demo',
+        category: 'Automation & ChatBot',
+        client: 'Shivay Growth Studio (लाइव डेमो)',
+        industry: 'AI ChatBot और वेबसाइट विजेट',
+        title: 'My Business Website — Shivay Digital फ्लोटिंग AI Chat Widget डेमो',
+        metricValue: '24/7 लाइव',
+        metricLabel: 'हिंदी + अंग्रेजी AI सहायक',
+        timeframe: '1-लाइन एम्बेड कोड',
+        image: AGENCY_ASSETS.portfolioEcommerce,
+        imageAlt: 'बिज़नेस वेबसाइट पर Shivay Digital फ्लोटिंग AI Chat Widget डेमो प्रीव्यू',
+        summary:
+          'किसी भी बिज़नेस वेबसाइट पर केवल 1 स्क्रिप्ट लाइन से लगने वाला द्विभाषी (हिंदी और अंग्रेजी) फ्लोटिंग AI चैट विजेट—जो 24/7 ग्राहक प्रश्नों के उत्तर देता है।',
+        challenge:
+          'वेबसाइट विज़िटर्स को अपने सवालों का तुरंत जवाब नहीं मिलता था और बिज़नेस मालिक हर पूछताछ का मैन्युअल उत्तर नहीं दे पाते थे।',
+        solution:
+          'रियल-टाइम फ्लोटिंग AI चैट विजेट (widget.js) तैयार किया गया जो नीचे-दाएं कोने से हिंदी और अंग्रेजी दोनों में तुरंत सहायता प्रदान करता है।',
+        deliverables: [
+          '1-लाइन HTML स्क्रिप्ट विजेट एम्बेड (data-bot-id सपोर्ट)',
+          'हिंदी व अंग्रेजी द्विभाषी AI चैटबॉट सहायता',
+          'नीचे-दाएं फ्लोटिंग बिज़नेस वेबसाइट UI डेमो',
+        ],
+        recommendedServiceId: 'personal-chatbot-messaging',
+        demoUrl: '/demos/shivay-widget-demo.html',
+      },
+      {
+        id: 'bakeflow-saas-demo',
+        category: 'Automation & ChatBot',
+        client: 'Devidass Confectionery & Bakers (लाइव SaaS डेमो)',
+        industry: 'बेकरी SaaS और WhatsApp बिलिंग',
+        title: 'BakeFlow SaaS — केक बुकिंग, स्टॉक और WhatsApp बिलिंग डैशबोर्ड',
+        metricValue: '₹799/माह',
+        metricLabel: 'लाइव बेकरी SaaS मॉडल',
+        timeframe: 'ऑर्डर + स्टॉक + बिल',
+        image: AGENCY_ASSETS.portfolioEcommerce,
+        imageAlt: 'Devidass Confectionery & Bakers के लिए BakeFlow SaaS डैशबोर्ड प्रीव्यू',
+        summary:
+          'बेकरी व केक शॉप के लिए तैयार लाइव SaaS डैशबोर्ड—जिसमें ऑर्डर व केक बुकिंग मैनेजर, मेन्यू/स्टॉक टॉगल और 1-क्लिक WhatsApp बिल व रिमाइंडर शामिल हैं।',
+        challenge:
+          'कस्टम केक ऑर्डर, पिकअप टाइम और पेमेंट नोट्स रजिस्टर में लिखने से समय बर्बाद होता था और ग्राहकों को तुरंत बिल/अपडेट नहीं मिल पाते थे।',
+        solution:
+          'BakeFlow SaaS मॉडल में लाइव KPI बिक्री ट्रैकर, नया ऑर्डर फ़ॉर्म, In Stock/Sold Out कंट्रोल और प्री-फिल्ड WhatsApp बिलिंग सिस्टम जोड़ा गया।',
+        deliverables: [
+          'लाइव ऑर्डर व कस्टम केक बुकिंग डैशबोर्ड (KPI व स्टेटस टॉगल)',
+          '12 बेकरी आइटम्स का रेट व स्टॉक (In Stock / Sold Out) मैनेजर',
+          '1-क्लिक WhatsApp ऑर्डर रसीद व ग्राहक रिमाइंडर टूल',
+        ],
+        recommendedServiceId: 'automation-workflows',
+        demoUrl: '/demos/bakeflow-saas-demo.html',
+      },
     ];
   }
 
@@ -835,6 +888,56 @@ export function getPortfolioProjects(lang: Language): PortfolioProject[] {
         'Lead qualification, email follow-ups & data reporting',
       ],
       recommendedServiceId: 'personal-chatbot-messaging',
+    },
+    {
+      id: 'shivay-digital-widget-demo',
+      category: 'Automation & ChatBot',
+      client: 'Shivay Growth Studio (Live Demo)',
+      industry: 'AI ChatBot & Website Widget',
+      title: 'My Business Website — Shivay Digital Floating Chat Widget Demo',
+      metricValue: '24/7 Live',
+      metricLabel: 'Hindi + English AI Widget',
+      timeframe: '1-Line Embed',
+      image: AGENCY_ASSETS.portfolioEcommerce,
+      imageAlt: 'Business website demo running the Shivay Digital floating AI chat widget',
+      summary:
+        'A plug-and-play bilingual (Hindi & English) floating AI chat widget embedded on any business website with a single async script tag.',
+      challenge:
+        'Website visitors leave before contacting sales when instant answers about pricing, hours, or services are unavailable after office hours.',
+      solution:
+        'Built and embedded the Shivay Digital Floating Chat Widget (widget.js with configurable data-bot-id) so clients can chat live in Hindi or English right from the bottom-right corner.',
+      deliverables: [
+        'Single-line async widget.js embed with custom data-bot-id',
+        'Bilingual Hindi & English AI conversational assistant',
+        'Interactive Demo Business Website ready for live testing',
+      ],
+      recommendedServiceId: 'personal-chatbot-messaging',
+      demoUrl: '/demos/shivay-widget-demo.html',
+    },
+    {
+      id: 'bakeflow-saas-demo',
+      category: 'Automation & ChatBot',
+      client: 'Devidass Confectionery & Bakers (Live SaaS Demo)',
+      industry: 'Bakery SaaS & WhatsApp Billing',
+      title: 'BakeFlow SaaS — Bakery Orders, Stock & WhatsApp CRM Dashboard',
+      metricValue: '₹799/mo',
+      metricLabel: 'Live Bakery SaaS Model',
+      timeframe: 'Orders + CRM + Billing',
+      image: AGENCY_ASSETS.portfolioEcommerce,
+      imageAlt: 'BakeFlow SaaS interactive order and WhatsApp billing dashboard for Devidass Confectionery & Bakers',
+      summary:
+        'An interactive Bakery & Cake Shop SaaS prototype featuring live revenue KPIs, custom cake order tracking, menu stock toggles, and 1-click WhatsApp billing.',
+      challenge:
+        'Manual notebooks made it difficult for local bakery counters to track custom birthday cake notes, pickup times, and instant WhatsApp receipts.',
+      solution:
+        'Built the BakeFlow SaaS dashboard with real-time order metrics, instant price calculation, stock status switches, and pre-filled WhatsApp customer reminders.',
+      deliverables: [
+        'Live Order & Custom Cake Booking Manager with KPI counters',
+        'Real-time Menu Pricing & In-Stock / Sold-Out toggle controls',
+        '1-Click WhatsApp Order Receipt & Ready Reminder templates',
+      ],
+      recommendedServiceId: 'automation-workflows',
+      demoUrl: '/demos/bakeflow-saas-demo.html',
     },
   ];
 }

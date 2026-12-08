@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Headset } from 'lucide-react';
 import { PreferencesProvider, usePreferences } from './context/PreferencesContext';
+import { DemoWorkProvider } from './context/DemoWorkContext';
+import type { PortfolioProject } from './data/agencyData';
 import { getUiStrings } from './data/uiStrings';
 import { parseHashRoute, type AppRoute } from './types/routes';
 import { Header } from './components/Header';
@@ -8,6 +10,7 @@ import { PreferencesBar } from './components/PreferencesBar';
 import { Footer } from './components/Footer';
 import { FreeAuditModal } from './components/FreeAuditModal';
 import { LiveAdvisorModal } from './components/LiveAdvisorModal';
+import { AddDemoWorkModal } from './components/AddDemoWorkModal';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { PortfolioPage } from './pages/PortfolioPage';
@@ -27,6 +30,13 @@ function AppShell() {
   );
   const [freeAuditOpen, setFreeAuditOpen] = useState(false);
   const [liveAdvisorOpen, setLiveAdvisorOpen] = useState(false);
+  const [addDemoOpen, setAddDemoOpen] = useState(false);
+  const [editingDemo, setEditingDemo] = useState<PortfolioProject | null>(null);
+
+  const openAddDemo = (project?: PortfolioProject) => {
+    setEditingDemo(project || null);
+    setAddDemoOpen(true);
+  };
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -44,6 +54,7 @@ function AppShell() {
           <HomePage
             onOpenFreeAudit={() => setFreeAuditOpen(true)}
             onOpenLiveAdvisor={() => setLiveAdvisorOpen(true)}
+            onOpenAddDemo={openAddDemo}
           />
         );
       case 'services':
@@ -51,16 +62,17 @@ function AppShell() {
           <ServicesPage
             initialServiceId={route.serviceId}
             onOpenFreeAudit={() => setFreeAuditOpen(true)}
+            onOpenAddDemo={openAddDemo}
           />
         );
       case 'portfolio':
-        return <PortfolioPage />;
+        return <PortfolioPage onOpenAddDemo={openAddDemo} />;
       case 'project':
         return <ProjectDetailPage projectId={route.projectId} />;
       case 'gallery':
         return <GalleryPage />;
       case 'about':
-        return <AboutPage />;
+        return <AboutPage onOpenAddDemo={openAddDemo} />;
       case 'blog':
         return <BlogPage />;
       case 'post':
@@ -97,6 +109,14 @@ function AppShell() {
       </button>
       <FreeAuditModal open={freeAuditOpen} onClose={() => setFreeAuditOpen(false)} />
       <LiveAdvisorModal open={liveAdvisorOpen} onClose={() => setLiveAdvisorOpen(false)} />
+      <AddDemoWorkModal
+        open={addDemoOpen}
+        editingProject={editingDemo}
+        onClose={() => {
+          setAddDemoOpen(false);
+          setEditingDemo(null);
+        }}
+      />
     </div>
   );
 }
@@ -104,7 +124,9 @@ function AppShell() {
 export default function App() {
   return (
     <PreferencesProvider>
-      <AppShell />
+      <DemoWorkProvider>
+        <AppShell />
+      </DemoWorkProvider>
     </PreferencesProvider>
   );
 }

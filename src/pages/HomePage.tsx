@@ -1,71 +1,43 @@
-import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, ClipboardCheck, Headset, MessageCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ClipboardCheck,
+  Headset,
+  MessageCircle,
+} from 'lucide-react';
 import {
   AGENCY_ASSETS,
   AGENCY_CONTACT,
   buildWhatsAppUrl,
   getInsights,
   getKeyMetrics,
-  getPortfolioProjects,
   getServices,
-  type PortfolioCategory,
   getTestimonials,
+  type PortfolioProject,
 } from '../data/agencyData';
 import { getUiStrings } from '../data/uiStrings';
 import { usePreferences } from '../context/PreferencesContext';
 import { buildHashUrl, navigateTo } from '../types/routes';
 import { ResilientImage } from '../components/ResilientImage';
+import { PortfolioSection } from '../components/PortfolioSection';
 import { TestimonialsSlider } from '../components/TestimonialsSlider';
 import { StudioAuditLocationSection } from '../components/StudioAuditLocationSection';
 import { ConsultationSection } from '../components/ConsultationSection';
 import { PageKnowledgeBase } from '../components/PageKnowledgeBase';
 
-type PortfolioFilter = 'All' | PortfolioCategory;
-
 interface HomePageProps {
   onOpenFreeAudit: () => void;
   onOpenLiveAdvisor: () => void;
+  onOpenAddDemo: (project?: PortfolioProject) => void;
 }
 
-export function HomePage({ onOpenFreeAudit, onOpenLiveAdvisor }: HomePageProps) {
+export function HomePage({ onOpenFreeAudit, onOpenLiveAdvisor, onOpenAddDemo }: HomePageProps) {
   const { language, designTemplate } = usePreferences();
   const ui = getUiStrings(language);
   const services = getServices(language);
   const metrics = getKeyMetrics(language);
-  const projects = getPortfolioProjects(language);
   const testimonials = getTestimonials(language);
   const insights = getInsights(language);
-
-  const [portfolioFilter, setPortfolioFilter] = useState<PortfolioFilter>('All');
-
-  const portfolioFilters: { id: PortfolioFilter; label: string }[] = [
-    { id: 'All', label: ui.common.allWork },
-    {
-      id: 'Web & E-Commerce',
-      label: language === 'hi' ? 'वेब व ई-कॉमर्स' : 'Web & E-Commerce',
-    },
-    {
-      id: 'Brand & Content',
-      label: language === 'hi' ? 'ब्रांड व कंटेंट' : 'Brand & Content',
-    },
-    {
-      id: 'Video & Reels',
-      label: language === 'hi' ? 'वीडियो व रील्स' : 'Video & Reels',
-    },
-    {
-      id: 'WhatsApp & Google Business',
-      label: language === 'hi' ? 'WhatsApp व GBP' : 'WhatsApp & GBP',
-    },
-    {
-      id: 'Automation & ChatBot',
-      label: language === 'hi' ? 'ऑटोमेशन व ChatBot' : 'Automation & ChatBot',
-    },
-  ];
-
-  const filteredPortfolio =
-    portfolioFilter === 'All'
-      ? projects
-      : projects.filter((project) => project.category === portfolioFilter);
 
   const leadInsight = insights[0];
   const secondaryInsights = insights.slice(1, 3);
@@ -411,104 +383,7 @@ export function HomePage({ onOpenFreeAudit, onOpenLiveAdvisor }: HomePageProps) 
       </section>
 
       {/* 3. Selected Portfolio */}
-      <section className="py-16 lg:py-24 bg-white dark:bg-[#0A0A0A] border-t border-neutral-200 dark:border-[#262626] transition-colors">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 pb-10 border-b border-neutral-200 dark:border-[#262626]">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium text-neutral-500 dark:text-[#A3A3A3]">
-                {ui.common.portfolioEyebrow}
-              </p>
-              <h2
-                className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0A0A0A] dark:text-[#F5F5F5]"
-                style={{ textWrap: 'balance' }}
-              >
-                {ui.common.portfolioHeading}
-              </h2>
-            </div>
-
-            <div
-              role="group"
-              aria-label="Filter portfolio work by discipline"
-              className="inline-flex flex-wrap items-center gap-1 p-1 bg-neutral-100 dark:bg-[#161616] border border-neutral-200 dark:border-[#2E2E2E] rounded-control self-start"
-            >
-              {portfolioFilters.map((filter) => {
-                const active = portfolioFilter === filter.id;
-                return (
-                  <button
-                    key={filter.id}
-                    type="button"
-                    onClick={() => setPortfolioFilter(filter.id)}
-                    aria-pressed={active}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-control transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-                      active
-                        ? 'bg-accent text-on-accent font-semibold'
-                        : 'text-neutral-600 dark:text-[#B8B8B8] hover:text-[#0A0A0A] dark:hover:text-[#F5F5F5]'
-                    }`}
-                  >
-                    {filter.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPortfolio.map((project) => (
-              <article
-                key={project.id}
-                className="bg-neutral-50 dark:bg-[#161616] border border-neutral-200 dark:border-[#333333] rounded-card overflow-hidden flex flex-col justify-between"
-              >
-                <div>
-                  <div className="aspect-4/3 overflow-hidden bg-neutral-200 dark:bg-[#0A0A0A] border-b border-neutral-200 dark:border-[#2E2E2E]">
-                    <ResilientImage
-                      src={project.image}
-                      alt={project.imageAlt}
-                      fallbackTitle={project.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-[#A3A3A3]">
-                      <span>{project.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{project.client}</span>
-                    </div>
-
-                    <h3 className="mt-3 font-display text-xl font-bold text-[#0A0A0A] dark:text-[#F5F5F5] leading-snug">
-                      {project.title}
-                    </h3>
-
-                    <p className="mt-2.5 text-sm text-neutral-600 dark:text-[#B8B8B8] leading-relaxed">
-                      {project.summary}
-                    </p>
-
-                    <div className="mt-5 pt-4 border-t border-neutral-200 dark:border-[#2E2E2E] flex items-baseline justify-between gap-3">
-                      <span className="font-mono tabular-nums text-2xl font-bold text-accent-ink">
-                        {project.metricValue}
-                      </span>
-                      <span className="text-xs text-neutral-500 dark:text-[#A3A3A3] text-right">
-                        {project.metricLabel} · {project.timeframe}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => navigateTo({ page: 'project', projectId: project.id })}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
-                  >
-                    {ui.common.openProjectPage}
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PortfolioSection id="portfolio" onOpenAddDemo={onOpenAddDemo} showViewAllLink />
 
       {/* 4. Client Testimonials Slider Section */}
       <section

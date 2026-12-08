@@ -5,20 +5,23 @@ import {
   getPortfolioProjects,
   getServices,
   type AgencyService,
+  type PortfolioProject,
   type ServicePillarCategory,
 } from '../data/agencyData';
 import { getUiStrings } from '../data/uiStrings';
 import { usePreferences } from '../context/PreferencesContext';
 import { navigateTo } from '../types/routes';
+import { PortfolioSection } from '../components/PortfolioSection';
 import { ConsultationSection } from '../components/ConsultationSection';
 import { PageKnowledgeBase } from '../components/PageKnowledgeBase';
 
 interface ServicesPageProps {
   initialServiceId?: string;
   onOpenFreeAudit: () => void;
+  onOpenAddDemo?: (project?: PortfolioProject) => void;
 }
 
-export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPageProps) {
+export function ServicesPage({ initialServiceId, onOpenFreeAudit, onOpenAddDemo }: ServicesPageProps) {
   const { language } = usePreferences();
   const services = getServices(language);
   const projects = getPortfolioProjects(language);
@@ -387,6 +390,13 @@ export function ServicesPage({ initialServiceId, onOpenFreeAudit }: ServicesPage
           </div>
         </div>
       </section>
+
+      <PortfolioSection
+        id="services-portfolio"
+        onOpenAddDemo={onOpenAddDemo}
+        showViewAllLink
+        surface="subtle"
+      />
 
       <PageKnowledgeBase pageKey="services" />
 

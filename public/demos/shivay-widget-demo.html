@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Business Website — Shivay Digital Widget Demo</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.6;
+      }
+      header {
+        background: #0d47a1;
+        color: #ffffff;
+        padding: 20px 24px;
+      }
+      main {
+        max-width: 820px;
+        margin: 40px auto;
+        padding: 0 24px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 28px;
+      }
+      .cta {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 10px 18px;
+        background: #ff6d00;
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Demo Business Website</strong>
+    </header>
+
+    <main>
+      <div class="card">
+        <h1>Welcome to Our Business</h1>
+        <p>
+          Click the blue chat button in the bottom-right corner to ask questions
+          in Hindi or English using our Shivay Digital AI assistant.
+        </p>
+        <a class="cta" href="#contact">Contact Us</a>
+      </div>
+    </main>
+
+    <!-- Shivay Digital Floating Chat Widget -->
+    <!-- Replace data-bot-id with your own Chatbot ID from Dashboard -> Widget & Embed -->
+    <script
+      src="https://ais-pre-viteh5pspnnzscnbgem3ea-848487702287.asia-northeast1.run.app/widget.js"
+      data-bot-id="shivay_demo_bot"
+      data-position="right"
+      async
+    ></script>
+  </body>
+</html>

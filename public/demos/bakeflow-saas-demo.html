@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BakeFlow SaaS — Devidass Confectionery &amp; Bakers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.5);
+            border-radius: 9999px;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-slide {
+            animation: fadeSlide 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- टॉप SaaS हेडर -->
+    <header class="bg-stone-900 text-white border-b border-stone-800 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-rose-600 flex items-center justify-center font-bold text-stone-950 shadow">
+                    🍰
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-sm sm:text-base tracking-tight">BakeFlow SaaS</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                            DEMO MODEL
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-stone-400 truncate">
+                        Devidass Confectionery &amp; Bakers • Patel Nagar, Kashipur
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="hidden md:inline-flex items-center gap-1.5 text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full">
+                    Store Open (8:30 AM – 10 PM)
+                </span>
+                <button type="button" onclick="resetDemoData()" class="text-xs px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 transition-colors">
+                    डेमो रीसेट करें
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- मुख्य SaaS कंटेनर -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+
+        <!-- SaaS प्लान और परिचय बैनर -->
+        <div class="rounded-2xl bg-gradient-to-r from-rose-950 via-amber-900 to-stone-900 text-white p-5 sm:p-6 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+                    Agency Demo SaaS for Bakery &amp; Cake Shops
+                </span>
+                <h1 class="text-xl sm:text-2xl font-bold">
+                    ऑर्डर, कस्टम केक बुकिंग, बिलिंग और WhatsApp अलर्ट — सब एक डैशबोर्ड में
+                </h1>
+                <p class="text-xs sm:text-sm text-amber-100/85">
+                    यह Devidass Confectionery &amp; Bakers के लिए तैयार इंटरैक्टिव SaaS डेमो है। नया ऑर्डर जोड़ें, स्टेटस बदलें और तुरंत WhatsApp रसीद भेजें।
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3.5 py-2 text-xs">
+                    <span class="text-amber-200 block">सैंपल SaaS मॉडल</span>
+                    <strong class="text-sm text-white">₹799 / माह (Bakery Pro)</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI मेट्रिक्स कार्ड्स -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                    <span>आज की कुल बिक्री</span>
+                    <i data-lucide="indian-rupee" class="w-4 h-4 text-emerald-600"></i>
+                </div>
+                <div id="kpi-revenue" class="text-2xl font-bold text-slate-900 tabular-nums">₹0</div>
+                <div class="text-[11px] text-emerald-600 font-medium mt-1">Cash + UPI लाइव अपडेट</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                    <span>कुल ऑर्डर / केक बुकिंग</span>
+                    <i data-lucide="cake" class="w-4 h-4 text-rose-600"></i>
+                </div>
+                <div id="kpi-orders" class="text-2xl font-bold text-slate-900 tabular-nums">0</div>
+                <div class="text-[11px] text-slate-500 mt-1">एगलेस केक, स्नैक्स व पार्टी</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                    <span>तैयार हो रहे / पेंडिंग</span>
+                    <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+                </div>
+                <div id="kpi-pending" class="text-2xl font-bold text-amber-600 tabular-nums">0</div>
+                <div class="text-[11px] text-slate-500 mt-1">किचन व केक काउंटर</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                    <span>डिलीवर्ड / पिकअप पूरे</span>
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600"></i>
+                </div>
+                <div id="kpi-completed" class="text-2xl font-bold text-indigo-600 tabular-nums">0</div>
+                <div class="text-[11px] text-slate-500 mt-1">सफलतापूर्वक पूरे हुए</div>
+            </div>
+        </div>
+
+        <!-- नेविगेशन टैब्स -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+            <button type="button" onclick="switchSection('orders')" id="tab-orders" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-600 text-white shadow-sm">
+                📋 ऑर्डर व केक बुकिंग मैनेजर
+            </button>
+            <button type="button" onclick="switchSection('menu-stock')" id="tab-menu-stock" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-amber-400">
+                🧁 मेन्यू, रेट और स्टॉक कंट्रोल
+            </button>
+            <button type="button" onclick="switchSection('whatsapp-crm')" id="tab-whatsapp-crm" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-amber-400">
+                📲 WhatsApp बिल व रिमाइंडर टूल
+            </button>
+        </div>
+
+        <!-- सेक्शन 1: ऑर्डर व केक बुकिंग मैनेजर -->
+        <div id="section-orders" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm h-fit space-y-4">
+                <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-amber-600"></i>
+                    <h2 class="font-bold text-base text-slate-900">नया ऑर्डर / केक बुकिंग जोड़ें</h2>
+                </div>
+
+                <form id="new-order-form" onsubmit="handleCreateOrder(event)" class="space-y-3 text-xs sm:text-sm">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ग्राहक का नाम *</label>
+                        <input id="ord-customer" type="text" required placeholder="जैसे: रोहित नेगी" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ग्राहक का फ़ोन / WhatsApp</label>
+                        <input id="ord-phone" type="text" placeholder="जैसे: 9876543210" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">आइटम / केक / कॉम्बो चुनें</label>
+                        <select id="ord-item" onchange="syncOrderPrice()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-amber-500"></select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">मात्रा (Qty)</label>
+                            <input id="ord-qty" type="number" min="1" value="1" onchange="syncOrderPrice()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">कुल राशि (₹)</label>
+                            <input id="ord-amount" type="number" min="1" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-bold text-emerald-700 focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">केक मैसेज / नोट (वैकल्पिक)</label>
+                        <input id="ord-note" type="text" placeholder="जैसे: Happy Birthday Papa, शाम 6 बजे पिकअप" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="check" class="w-4 h-4"></i> ऑर्डर सेव करें
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div>
+                        <h2 class="font-bold text-base text-slate-900">लाइव ऑर्डर और केक बुकिंग लिस्ट</h2>
+                        <p class="text-xs text-slate-500">स्टेटस बदलें या सीधे ग्राहक को WhatsApp बिल/अपडेट भेजें</p>
+                    </div>
+                    <div class="flex gap-1.5" id="order-status-filters">
+                        <button type="button" onclick="setOrderFilter('all')" data-ofilter="all" class="ofilter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white">सभी</button>
+                        <button type="button" onclick="setOrderFilter('Preparing')" data-ofilter="Preparing" class="ofilter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">तैयार हो रहा</button>
+                        <button type="button" onclick="setOrderFilter('Completed')" data-ofilter="Completed" class="ofilter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">पूरा हुआ</button>
+                    </div>
+                </div>
+
+                <div id="orders-list-container" class="space-y-3 max-h-[520px] overflow-y-auto pr-1 custom-scroll"></div>
+            </div>
+        </div>
+
+        <!-- सेक्शन 2: मेन्यू, रेट और स्टॉक कंट्रोल -->
+        <div id="section-menu-stock" class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <h2 class="font-bold text-base sm:text-lg text-slate-900">Devidass Confectionery — मेन्यू रेट और उपलब्धता</h2>
+                    <p class="text-xs text-slate-500">आइटम का स्टॉक "In Stock" या "Sold Out" टॉगल करें या रेट देखें</p>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+                    कुल आइटम्स: <span id="menu-total-count">0</span>
+                </span>
+            </div>
+
+            <div class="overflow-x-auto custom-scroll">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase bg-slate-50">
+                            <th class="py-3 px-3 rounded-tl-xl">आइटम का नाम</th>
+                            <th class="py-3 px-3">कैटेगरी</th>
+                            <th class="py-3 px-3">रेट (₹)</th>
+                            <th class="py-3 px-3">स्टॉक स्थिति</th>
+                            <th class="py-3 px-3 rounded-tr-xl text-right">एक्शन</th>
+                        </tr>
+                    </thead>
+                    <tbody id="saas-menu-table-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- सेक्शन 3: WhatsApp बिल व रिमाइंडर टूल -->
+        <div id="section-whatsapp-crm" class="hidden grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <i data-lucide="message-square-share" class="w-5 h-5 text-emerald-600"></i>
+                    <h2 class="font-bold text-base text-slate-900">ग्राहक को WhatsApp ऑर्डर / केक रिमाइंडर भेजें</h2>
+                </div>
+
+                <div class="space-y-3 text-xs sm:text-sm">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ग्राहक का नाम</label>
+                        <input id="wa-cust-name" type="text" oninput="applyWaTemplate()" placeholder="जैसे: प्रिया शर्मा" class="w-full px-3.5 py-2 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp नंबर (10 अंक)</label>
+                        <input id="wa-cust-phone" type="text" oninput="syncCustomWaHref()" placeholder="जैसे: 9917619695" class="w-full px-3.5 py-2 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">मैसेज टेम्पलेट चुनें</label>
+                        <select id="wa-template" onchange="applyWaTemplate()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white">
+                            <option value="cake_ready">🎂 आपका एगलेस केक तैयार है — पिकअप/डिलीवरी अपडेट</option>
+                            <option value="offer">🎉 फेस्टिव व केक + बुके कॉम्बो ऑफर</option>
+                            <option value="feedback">⭐ 5-स्टार रिव्यू व धन्यवाद मैसेज</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">मैसेज प्रीव्यू (एडिट कर सकते हैं)</label>
+                        <textarea id="wa-message-box" rows="5" oninput="syncCustomWaHref()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm"></textarea>
+                    </div>
+                    <a id="wa-send-link" href="https://wa.me/919917619695" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i> WhatsApp पर मैसेज खोलें
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 h-fit">
+                <h3 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-3">
+                    Devidass Bakers — स्टोर जानकारी (Auto-Fill)
+                </h3>
+                <div class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                    <p><strong class="text-slate-900">दुकान:</strong> Devidass Confectionery and Bakers</p>
+                    <p><strong class="text-slate-900">पता:</strong> Near Nirankari Bhawan, Patel Nagar, Kashipur, Uttarakhand 244713</p>
+                    <p><strong class="text-slate-900">समय:</strong> सोम – रवि, 8:30 AM – 10:00 PM</p>
+                    <p><strong class="text-slate-900">संपर्क नंबर:</strong> +91 099176 19695</p>
+                    <p><strong class="text-slate-900">रेटिंग:</strong> ⭐ 4.1 (631 Reviews) • रेंज ₹1 – ₹200</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                    <strong>एजेंसी क्लाइंट टिप:</strong> जब आप किसी बेकरी या लोकल बिज़नेस को यह SaaS डेमो दिखाते हैं, तो उन्हें दिखता है कि वे एक ही स्क्रीन से ऑर्डर, स्टॉक और WhatsApp बिलिंग कैसे संभाल सकते हैं।
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- फुटर -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+        BakeFlow Demo SaaS Model for Devidass Confectionery &amp; Bakers • Built for Client Demonstration
+    </footer>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        const defaultMenu = [
+            { id: 1, name: "Eggless Fresh Cream Cake (500g)", category: "Cakes & Combos", price: 350, inStock: true },
+            { id: 2, name: "Cake + Flower Bouquet Combo", category: "Cakes & Combos", price: 599, inStock: true },
+            { id: 3, name: "Pastry & Chocolate Slice", category: "Cakes & Combos", price: 60, inStock: true },
+            { id: 4, name: "Classic Veg Pizza", category: "Fast Food", price: 149, inStock: true },
+            { id: 5, name: "Veg & Non-Veg Momos (Plate)", category: "Fast Food", price: 80, inStock: true },
+            { id: 6, name: "Non-Veg Wrap & Kathi Rolls", category: "Fast Food", price: 120, inStock: true },
+            { id: 7, name: "Aloo Tikki / Veg Burger", category: "Fast Food", price: 60, inStock: true },
+            { id: 8, name: "Healthy Bucket Salad", category: "Bakery & Salad", price: 120, inStock: true },
+            { id: 9, name: "Biscuits, Cookies & Rusk Toast", category: "Bakery & Salad", price: 90, inStock: true },
+            { id: 10, name: "Hot / Cold Coffee & Beverages", category: "Beverages", price: 70, inStock: true },
+            { id: 11, name: "Birthday Balloons & Party Items", category: "Party & Specials", price: 99, inStock: true },
+            { id: 12, name: "Raksha Bandhan Special Gift Pack", category: "Party & Specials", price: 250, inStock: false }
+        ];
+
+        const defaultOrders = [
+            {
+                id: "DK-101",
+                customer: "अमित वर्मा",
+                phone: "9876500001",
+                itemName: "Eggless Fresh Cream Cake (500g)",
+                qty: 1,
+                amount: 350,
+                note: "Happy Birthday Ananya, शाम 6 बजे पिकअप",
+                status: "Preparing",
+                time: "10:15 AM"
+            },
+            {
+                id: "DK-102",
+                customer: "नेहा रावत",
+                phone: "9876500002",
+                itemName: "Classic Veg Pizza",
+                qty: 2,
+                amount: 298,
+                note: "Extra oregano & chilli flakes",
+                status: "Completed",
+                time: "11:05 AM"
+            },
+            {
+                id: "DK-103",
+                customer: "सौरभ जोशी",
+                phone: "9876500003",
+                itemName: "Cake + Flower Bouquet Combo",
+                qty: 1,
+                amount: 599,
+                note: "Anniversary special, Patel Nagar",
+                status: "Preparing",
+                time: "12:20 PM"
+            }
+        ];
+
+        let saasMenu = JSON.parse(JSON.stringify(defaultMenu));
+        let saasOrders = JSON.parse(JSON.stringify(defaultOrders));
+        let activeOrderFilter = 'all';
+
+        function switchSection(sec) {
+            const sections = ['orders', 'menu-stock', 'whatsapp-crm'];
+            sections.forEach(s => {
+                const el = document.getElementById('section-' + s);
+                const btn = document.getElementById('tab-' + s);
+                if (s === sec) {
+                    el.classList.remove('hidden');
+                    if (s === 'whatsapp-crm') el.classList.add('grid');
+                    btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-600 text-white shadow-sm';
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('grid');
+                    btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-amber-400';
+                }
+            });
+        }
+
+        function updateKPIs() {
+            const totalRevenue = saasOrders.reduce((sum, o) => sum + Number(o.amount || 0), 0);
+            const totalOrders = saasOrders.length;
+            const pendingCount = saasOrders.filter(o => o.status !== 'Completed').length;
+            const completedCount = saasOrders.filter(o => o.status === 'Completed').length;
+
+            document.getElementById('kpi-revenue').innerText = '₹' + totalRevenue.toLocaleString('en-IN');
+            document.getElementById('kpi-orders').innerText = totalOrders;
+            document.getElementById('kpi-pending').innerText = pendingCount;
+            document.getElementById('kpi-completed').innerText = completedCount;
+        }
+
+        function populateOrderDropdown() {
+            const select = document.getElementById('ord-item');
+            select.innerHTML = saasMenu.map(m =>
+                `<option value="${m.id}" data-price="${m.price}">${m.name} — ₹${m.price}</option>`
+            ).join('');
+            syncOrderPrice();
+        }
+
+        function syncOrderPrice() {
+            const select = document.getElementById('ord-item');
+            const qtyInput = document.getElementById('ord-qty');
+            const amtInput = document.getElementById('ord-amount');
+            const selectedOpt = select.options[select.selectedIndex];
+            const unitPrice = selectedOpt ? Number(selectedOpt.getAttribute('data-price') || 0) : 0;
+            const qty = Math.max(1, Number(qtyInput.value || 1));
+            amtInput.value = unitPrice * qty;
+        }
+
+        function handleCreateOrder(e) {
+            e.preventDefault();
+            const customer = document.getElementById('ord-customer').value.trim();
+            const phone = document.getElementById('ord-phone').value.trim() || "9917619695";
+            const select = document.getElementById('ord-item');
+            const itemName = select.options[select.selectedIndex].text.split(' — ₹')[0];
+            const qty = Math.max(1, Number(document.getElementById('ord-qty').value || 1));
+            const amount = Math.max(1, Number(document.getElementById('ord-amount').value || 0));
+            const note = document.getElementById('ord-note').value.trim();
+
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+            const newOrder = {
+                id: "DK-" + (100 + saasOrders.length + 1),
+                customer,
+                phone,
+                itemName,
+                qty,
+                amount,
+                note: note || "Counter / Regular Order",
+                status: "Preparing",
+                time: timeStr
+            };
+
+            saasOrders.unshift(newOrder);
+            document.getElementById('new-order-form').reset();
+            document.getElementById('ord-qty').value = 1;
+            syncOrderPrice();
+            renderOrders();
+            updateKPIs();
+        }
+
+        function setOrderFilter(filter) {
+            activeOrderFilter = filter;
+            document.querySelectorAll('.ofilter-btn').forEach(btn => {
+                if (btn.getAttribute('data-ofilter') === filter) {
+                    btn.className = 'ofilter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white';
+                } else {
+                    btn.className = 'ofilter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700';
+                }
+            });
+            renderOrders();
+        }
+
+        function toggleOrderStatus(orderId) {
+            const ord = saasOrders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.status = ord.status === 'Completed' ? 'Preparing' : 'Completed';
+            renderOrders();
+            updateKPIs();
+        }
+
+        function deleteOrder(orderId) {
+            saasOrders = saasOrders.filter(o => o.id !== orderId);
+            renderOrders();
+            updateKPIs();
+        }
+
+        function buildOrderReceiptHref(ord) {
+            const cleanPhone = (ord.phone || "9917619695").replace(/\D/g, '');
+            const targetPhone = cleanPhone.length === 10 ? "91" + cleanPhone : (cleanPhone || "919917619695");
+            const msg = `*Devidass Confectionery & Bakers*\n` +
+                `📍 Patel Nagar, Kashipur\n\n` +
+                `नमस्ते *${ord.customer}* जी,\n` +
+                `आपके ऑर्डर *#${ord.id}* का विवरण:\n` +
+                `• आइटम: ${ord.itemName} (×${ord.qty})\n` +
+                `• राशि: *₹${ord.amount}*\n` +
+                `• स्थिति: ${ord.status === 'Completed' ? 'तैयार / पूरा हो गया ✅' : 'तैयार किया जा रहा है 🍰'}\n` +
+                `• नोट: ${ord.note}\n\n` +
+                `धन्यवाद! किसी सहायता के लिए कॉल करें: 099176 19695`;
+            return `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function renderOrders() {
+            const container = document.getElementById('orders-list-container');
+            const list = activeOrderFilter === 'all'
+                ? saasOrders
+                : saasOrders.filter(o => o.status === activeOrderFilter);
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">इस फ़िल्टर में कोई ऑर्डर नहीं मिला।</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(o => {
+                const isDone = o.status === 'Completed';
+                const waHref = buildOrderReceiptHref(o);
+                return `
+                    <div class="p-4 rounded-xl border ${isDone ? 'border-emerald-200 bg-emerald-50/30' : 'border-amber-200 bg-amber-50/30'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fade-slide">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-900 text-white">#${o.id}</span>
+                                <span class="font-bold text-sm text-slate-900">${o.customer}</span>
+                                <span class="text-xs text-slate-500">• ${o.time}</span>
+                                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                    ${isDone ? '✓ Completed' : '⏳ Preparing'}
+                                </span>
+                            </div>
+                            <div class="text-xs sm:text-sm font-medium text-slate-700">
+                                ${o.itemName} <span class="text-slate-500">(Qty: ${o.qty})</span> — <strong class="text-emerald-700">₹${o.amount}</strong>
+                            </div>
+                            <div class="text-xs text-slate-500">नोट: ${o.note} • 📞 ${o.phone}</div>
+                        </div>
+
+                        <div class="flex flex-wrap sm:flex-col gap-1.5 shrink-0">
+                            <button type="button" onclick="toggleOrderStatus('${o.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${isDone ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">
+                                ${isDone ? 'पेंडिंग करें' : 'पूरा मार्क करें'}
+                            </button>
+                            <div class="flex gap-1.5">
+                                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">
+                                    WhatsApp बिल
+                                </a>
+                                <button type="button" onclick="deleteOrder('${o.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100">
+                                    ✕
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderMenuTable() {
+            const tbody = document.getElementById('saas-menu-table-body');
+            document.getElementById('menu-total-count').innerText = saasMenu.length;
+
+            tbody.innerHTML = saasMenu.map(item => `
+                <tr class="hover:bg-slate-50/80">
+                    <td class="py-3 px-3 font-semibold text-slate-800">${item.name}</td>
+                    <td class="py-3 px-3 text-xs text-slate-500">${item.category}</td>
+                    <td class="py-3 px-3 font-bold text-emerald-700">₹${item.price}</td>
+                    <td class="py-3 px-3">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${item.inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                            ${item.inStock ? 'In Stock' : 'Sold Out'}
+                        </span>
+                    </td>
+                    <td class="py-3 px-3 text-right">
+                        <button type="button" onclick="toggleMenuStock(${item.id})" class="px-3 py-1 rounded-lg text-xs font-semibold border border-slate-300 hover:bg-slate-100">
+                            स्टॉक बदलें
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function toggleMenuStock(id) {
+            const item = saasMenu.find(m => m.id === id);
+            if (!item) return;
+            item.inStock = !item.inStock;
+            renderMenuTable();
+        }
+
+        function syncCustomWaHref() {
+            const rawPhone = (document.getElementById('wa-cust-phone')?.value || '').replace(/\D/g, '');
+            const targetPhone = rawPhone.length === 10 ? "91" + rawPhone : (rawPhone || "919917619695");
+            const msg = (document.getElementById('wa-message-box')?.value || '').trim() || "नमस्ते Devidass Bakers!";
+            const link = document.getElementById('wa-send-link');
+            if (link) {
+                link.href = `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`;
+            }
+        }
+
+        function applyWaTemplate() {
+            const tpl = document.getElementById('wa-template').value;
+            const name = document.getElementById('wa-cust-name').value.trim() || "ग्राहक";
+            const box = document.getElementById('wa-message-box');
+
+            if (tpl === 'cake_ready') {
+                box.value = `नमस्ते ${name} जी,\nDevidass Confectionery & Bakers (Patel Nagar, Kashipur) से अपडेट: आपका ताज़ा एगलेस केक / ऑर्डर तैयार हो गया है! 🍰\nसमय: 8:30 AM – 10:00 PM\nसंपर्क: 099176 19695`;
+            } else if (tpl === 'offer') {
+                box.value = `नमस्ते ${name} जी,\nDevidass Confectionery & Bakers में ताज़ा Eggless Cakes, Cake + Flower Bouquet Combo, Pizza, Momos और Party Items उपलब्ध हैं! 🎉\nऑर्डर करने के लिए रिप्लाई करें या कॉल करें: 099176 19695`;
+            } else {
+                box.value = `धन्यवाद ${name} जी!\nDevidass Confectionery & Bakers (Near Nirankari Bhawan, Patel Nagar, Kashipur) पर पधारने के लिए शुक्रिया। आपका अनुभव कैसा रहा? ⭐`;
+            }
+            syncCustomWaHref();
+        }
+
+        function resetDemoData() {
+            saasMenu = JSON.parse(JSON.stringify(defaultMenu));
+            saasOrders = JSON.parse(JSON.stringify(defaultOrders));
+            activeOrderFilter = 'all';
+            setOrderFilter('all');
+            renderMenuTable();
+            updateKPIs();
+        }
+
+        populateOrderDropdown();
+        renderOrders();
+        renderMenuTable();
+        updateKPIs();
+        applyWaTemplate();
+    </script>
+</body>
+</html>

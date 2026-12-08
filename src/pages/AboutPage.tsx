@@ -6,14 +6,20 @@ import {
   getKeyMetrics,
   getServices,
   getTestimonials,
+  type PortfolioProject,
 } from '../data/agencyData';
 import { getUiStrings } from '../data/uiStrings';
 import { usePreferences } from '../context/PreferencesContext';
 import { navigateTo } from '../types/routes';
 import { ResilientImage } from '../components/ResilientImage';
+import { PortfolioSection } from '../components/PortfolioSection';
 import { PageKnowledgeBase } from '../components/PageKnowledgeBase';
 
-export function AboutPage() {
+interface AboutPageProps {
+  onOpenAddDemo?: (project?: PortfolioProject) => void;
+}
+
+export function AboutPage({ onOpenAddDemo }: AboutPageProps) {
   const { language } = usePreferences();
   const ui = getUiStrings(language);
   const services = getServices(language);
@@ -202,8 +208,15 @@ export function AboutPage() {
         </div>
       </section>
 
+      <PortfolioSection
+        id="about-portfolio"
+        onOpenAddDemo={onOpenAddDemo}
+        showViewAllLink
+        surface="white"
+      />
+
       {/* Client Testimonials & Insights Links */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-16">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-16 border-t border-neutral-200 dark:border-[#262626]">
         <div>
           <p className="text-xs font-medium text-neutral-500 dark:text-[#A3A3A3]">
             {ui.common.testimonialsEyebrow}
